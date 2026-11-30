@@ -12,9 +12,12 @@ interface Props {
   description: string;
   /** Additional JSON-LD blocks (FAQPage, Service, etc.) injected by pages */
   extraSchema?: object[];
+  /** Page draws its own header and footer (the homepage board) */
+  bare?: boolean;
+  bodyClass?: string;
 }
 
-const { title, description, extraSchema = [] } = Astro.props;
+const { title, description, extraSchema = [], bare = false, bodyClass } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
 
 const jsonLd = {
@@ -119,15 +122,15 @@ const jsonLd = {
       )
     }
   </head>
-  <body>
+  <body class={bodyClass}>
     <a class="skip-link" href="#main">Skip to content</a>
     <span class="page-sentinel" aria-hidden="true"></span>
-    <Nav />
+    {!bare && <Nav />}
     <main id="main">
       <slot />
     </main>
-    <Footer />
-    <div class="page-cable" aria-hidden="true"><span class="page-cable-plug"></span></div>
+    {!bare && <Footer />}
+    {!bare && <div class="page-cable" aria-hidden="true"><span class="page-cable-plug"></span></div>}
 
     <script>
       // 1. Roundel nav: open at the top of the page, fold to the disc once you scroll.

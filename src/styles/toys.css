@@ -646,7 +646,6 @@ html[data-after-hours] .home-page > .hero.on-dark::after {
 }
 /* filter, not box-shadow: the rack LEDs' scroll animation owns their box-shadow */
 html[data-after-hours] .rack-led,
-html[data-after-hours] .rmap-led,
 html[data-after-hours] .tidy-port.is-lit .tidy-jack i {
   filter: drop-shadow(0 0 4px #6fd3a6);
 }
