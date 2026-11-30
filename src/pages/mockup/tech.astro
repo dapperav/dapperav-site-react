@@ -1,0 +1,447 @@
+---
+/**
+ * MOCKUP (not linked, noindex): tech-forward homepage. Direction "The well-kept board" (seed 1881050130),
+ * palette mapped to the brand: near-black + gold (gold = the booking action and link lights).
+ * Idea: the labeled patch panel of a tidy closet becomes the board of tiles; every tile is a labeled port.
+ * Live thing: one control panel that runs a sample bar's screens, music, cameras and Wi-Fi.
+ * Stock photos are Unsplash (never captioned as Dapper AV jobs). Reviews are the two real Google reviews.
+ */
+import { Image } from 'astro:assets';
+import '@fontsource-variable/inter';
+import logo from '../../assets/logo.png';
+import mark from '../../assets/mark-portrait.jpg';
+import barWall from '../../assets/stock/sports-bar.jpg';
+import patch from '../../assets/stock/patch-panel.jpg';
+import meeting from '../../assets/stock/meeting-room.jpg';
+import poleCams from '../../assets/stock/pole-cameras.jpg';
+import { site } from '../../data/site';
+import reviews from '../../data/reviews.json';
+
+const survey = `/quote/?service=${encodeURIComponent('Commercial AV')}`;
+const micaela = reviews.reviews.find((r) => r.author.startsWith('Micaela'))!;
+const kenneth = reviews.reviews.find((r) => r.author.startsWith('Kenneth'))!;
+const brands = ['UniFi', 'Microsoft 365', 'Sonos', 'Samsung'];
+const cells = [
+  { slug: 'restaurants-bars', title: 'Restaurants & bars', body: 'TV walls, music by zone and a POS network kept apart from guest Wi-Fi.', ui: 'zones' },
+  { slug: 'offices-conference-rooms', title: 'Offices & meeting rooms', body: 'Rooms that start on the first try, and the network and Microsoft 365 behind them.', ui: 'meet' },
+  { slug: 'retail-showrooms', title: 'Retail & showrooms', body: 'Flush displays, background music and cameras you own, recording locally.', ui: 'cams' },
+  { slug: 'digital-signage', title: 'Menu boards & signage', body: 'Change a price or swap lunch for dinner from your phone, on a schedule.', ui: 'menu' },
+  { slug: 'networks-wifi', title: 'Business Wi-Fi', body: 'UniFi networks with the POS, cameras, staff and guests each on their own.', ui: 'vlan' },
+  { slug: 'structured-cabling', title: 'Cabling & low voltage', body: 'One sub for data, Wi-Fi, cameras, TVs and speakers. Labeled at closeout.', ui: 'ports' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>Mockup: tech-forward | Dapper AV</title>
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
+  </head>
+  <body class="t">
+    <div class="board">
+      <!-- top row: logo, links, action -->
+      <a class="tile t-logo" href="/" aria-label="Dapper AV Solutions, home"><Image src={logo} alt="" width={96} loading="eager" /></a>
+      <nav class="tile t-nav" aria-label="Main">
+        <a href="/business/">Business</a><a href="/services/">Homes</a><a href="/business/#care-plans">Care plans</a><a href={site.phoneHref}>{site.phone}</a>
+      </nav>
+      <a class="tile t-act" href={survey}>Book a survey</a>
+
+      <!-- hero: two-by-two -->
+      <h1 class="tile t-name">Dapper AV</h1>
+      <figure class="tile t-photo t-photo--wall shutter"><Image src={barWall} alt="A sports bar with TVs along every wall (stock photo)" widths={[800, 1400]} sizes="(min-width: 900px) 50vw, 100vw" loading="eager" /></figure>
+      <figure class="tile t-photo t-photo--mark">
+        <Image src={mark} alt="Mark Immler, owner of Dapper AV, in a blue blazer" widths={[600, 1000]} sizes="(min-width: 900px) 50vw, 100vw" loading="eager" />
+        <figcaption>Mark Immler surveys, installs and answers the phone.</figcaption>
+      </figure>
+      <div class="tile t-say"><p>TV walls, Wi-Fi, cameras, cabling and managed IT for Fort Bend County businesses.</p><a class="t-say-call" href={site.phoneHref}>Call or text {site.phone}</a></div>
+      <a class="tile t-gold" href={survey}><span>Free site survey, then an itemized price in writing.</span><span class="t-gold-go">Book a free site survey</span></a>
+    </div>
+
+    <!-- the live thing -->
+    <section class="sec" aria-labelledby="demo-title">
+      <h2 class="h" id="demo-title">One app runs the room</h2>
+      <p class="sub">A sample sports bar. Flip the controls: the screens, music, cameras and Wi-Fi answer at once.</p>
+      <div class="demo" data-demo data-ui>
+        <div class="demo-room">
+          <div class="screens">
+            <div class="scr" data-scr="0"></div>
+            <div class="scr" data-scr="1"></div>
+            <div class="scr scr--menu" data-scr="menu"></div>
+            <div class="scr scr--cams" data-scr="cams"></div>
+          </div>
+          <ul class="chips">
+            <li data-chip="music"></li>
+            <li data-chip="wifi"></li>
+            <li data-chip="cams"></li>
+          </ul>
+        </div>
+        <div class="demo-ctl">
+          <div class="row"><span>Game day</span><button class="sw" type="button" role="switch" aria-checked="false" data-k="game" aria-label="Game day scene"></button></div>
+          <div class="row"><span>TV wall</span><div class="seg" role="group" aria-label="TV wall source"><button type="button" data-src="game" aria-pressed="false">Game</button><button type="button" data-src="news" aria-pressed="true">News</button><button type="button" data-src="menu" aria-pressed="false">Menu</button></div></div>
+          <div class="row"><span>Bar music</span><input type="range" min="0" max="10" value="4" data-k="bar" aria-label="Bar music level" /></div>
+          <div class="row"><span>Patio music</span><button class="sw" type="button" role="switch" aria-checked="true" data-k="patio" aria-label="Patio music"></button></div>
+          <div class="row"><span>Menu board</span><div class="seg" role="group" aria-label="Menu board"><button type="button" data-part="Lunch" aria-pressed="true">Lunch</button><button type="button" data-part="Dinner" aria-pressed="false">Dinner</button></div></div>
+          <div class="row"><span>Cameras</span><button class="sw" type="button" role="switch" aria-checked="true" data-k="cams" aria-label="Cameras recording"></button></div>
+          <div class="row"><span>Guest Wi-Fi</span><button class="sw" type="button" role="switch" aria-checked="true" data-k="wifi" aria-label="Guest Wi-Fi"></button></div>
+          <a class="demo-link" href="/business/restaurants-bars/">What we install in a bar</a>
+        </div>
+      </div>
+      <p class="note">An illustration. Your app depends on the gear we pick together on the survey.</p>
+    </section>
+
+    <!-- six kinds of business, each with a working fragment -->
+    <section class="sec" aria-labelledby="who-title">
+      <h2 class="h" id="who-title">Who we wire</h2>
+      <div class="cells">
+        {
+          cells.map((c, i) => (
+            <a class:list={['cell', { 'cell--flip': i % 2 === 1 }]} href={`/business/${c.slug}/`}>
+              <span class="cell-text">
+                <strong>{c.title}</strong>
+                <span>{c.body}</span>
+              </span>
+              <span class="frag" data-ui aria-hidden="true">
+                {c.ui === 'zones' && (
+                  <span class="f-zones">
+                    {[['Bar', 8], ['Dining', 4], ['Patio', 6], ['Restrooms', 0]].map(([n, v]) => (
+                      <span class="f-zone"><b>{n}</b><i style={`--v:${v}`} /><em>{v ? 'On' : 'Off'}</em></span>
+                    ))}
+                  </span>
+                )}
+                {c.ui === 'meet' && (
+                  <span class="f-meet"><span class="f-meet-btn">Start meeting</span><span class="f-ok">Screen, camera and mics ready</span></span>
+                )}
+                {c.ui === 'cams' && (
+                  <span class="f-cams">{['Front door', 'Register', 'Aisles', 'Back door'].map((n) => <span><i />{n}</span>)}</span>
+                )}
+                {c.ui === 'menu' && (
+                  <span class="f-menu"><b>Lunch</b><span>Brisket sandwich<em>$12</em></span><span>Chopped salad<em>$10</em></span><span>Iced tea<em>$2.50</em></span></span>
+                )}
+                {c.ui === 'vlan' && (
+                  <span class="f-vlan">{[['POS', '10'], ['Cameras', '20'], ['Staff', '30'], ['Guests', '40']].map(([n, v]) => <span><b>{n}</b><em>VLAN {v}</em></span>)}</span>
+                )}
+                {c.ui === 'ports' && (
+                  <span class="f-ports">{['POS', 'Office', 'AP-1', 'AP-2', 'Cam-1', 'TV-1'].map((n) => <span><i />{n}</span>)}</span>
+                )}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- proof: real reviews + gear names -->
+    <section class="sec" aria-labelledby="proof-title">
+      <div class="proof">
+        <h2 class="tile p-head" id="proof-title">What customers say</h2>
+        <blockquote class="tile p-quote p-quote--big">
+          <p>“{micaela.text}”</p>
+          <footer>{micaela.author}, business speakers · Google review</footer>
+        </blockquote>
+        <blockquote class="tile p-quote">
+          <p>“I trust him and you should too.”</p>
+          <footer>{kenneth.author}, home theater · Google review</footer>
+        </blockquote>
+        <figure class="tile t-photo p-photo"><Image src={poleCams} alt="Two dome cameras on a pole against the sky (stock photo)" widths={[600, 900]} sizes="(min-width: 900px) 25vw, 50vw" /></figure>
+        {brands.map((b) => <p class="tile p-brand">{b}</p>)}
+      </div>
+    </section>
+
+    <!-- about -->
+    <section class="sec" aria-labelledby="about-title">
+      <h2 class="h" id="about-title">One person, start to finish</h2>
+      <p class="lead">The survey, the install and the support all come from Mark, never a subcontractor. Installs happen before you open, after you close or on a weekend.</p>
+      <div class="about">
+        <figure class="tile t-photo a-photo">
+          <Image src={patch} alt="A tidy patch panel with labeled cables (stock photo)" widths={[900, 1400]} sizes="(min-width: 900px) 66vw, 100vw" />
+          <p class="a-over">18 years installing AV and five running managed IT. Every cable labeled, every port written down at handover.</p>
+        </figure>
+        <div class="a-side">
+          <div class="tile a-map">
+            <svg viewBox="0 0 200 130" role="img" aria-label="Fort Bend County with Richmond marked">
+              <path d="M30 40 L95 18 L150 30 L182 70 L160 112 L70 118 L22 88 Z" />
+              <circle cx="102" cy="72" r="6" />
+            </svg>
+            <span>Richmond, Fort Bend County</span>
+          </div>
+          <dl class="facts">
+            <div><dt>Installing</dt><dd>18 years</dd></div>
+            <div><dt>Managed IT</dt><dd>5 years</dd></div>
+            <div><dt>Site survey</dt><dd>30–45 min, free</dd></div>
+            <div><dt>Reply</dt><dd>1 business day</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- close -->
+    <section class="close" aria-labelledby="close-title">
+      <figure class="tile t-photo c-l"><Image src={meeting} alt="" widths={[500, 800]} sizes="20vw" /></figure>
+      <div class="tile c-mid">
+        <h2 class="h" id="close-title">Let's look at your building</h2>
+        <p>A free 30–45 minute survey on site, then an itemized proposal in writing. Or call or text {site.phone}.</p>
+        <a class="btn" href={survey}>Book a free site survey</a>
+      </div>
+      <div class="tile c-r"></div>
+    </section>
+
+    <footer class="foot">
+      <div class="blocks" aria-label="Dapper AV">
+        {'DAPPER AV'.split('').map((ch, i) => (ch === ' ' ? <span class="gap" /> : <span class="blk" style={`--h:${[100, 78, 90, 70, 96, 84, 0, 88, 74][i]}%`} aria-hidden="true">{ch}</span>))}
+      </div>
+      <div class="foot-row">
+        <nav aria-label="Footer">
+          <a href="/business/">For business</a><a href="/services/">For homes</a><a href="/business/#care-plans">Care plans</a><a href="/privacy/">Privacy</a>
+        </nav>
+        <p><a href={site.phoneHref}>{site.phone}</a>, call or text<br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <p class="small">© 2026 Dapper AV Solutions, Richmond, Texas. Photos of bars, rooms, cameras and racks are stock (Unsplash), not Dapper AV jobs.</p>
+    </footer>
+
+    <script>
+      const root = document.querySelector<HTMLElement>('[data-demo]');
+      if (root) {
+        const st = { game: false, src: 'news', bar: 4, patio: true, part: 'Lunch', cams: true, wifi: true };
+        const menu = { Lunch: [['Brisket sandwich', '$12'], ['Chopped salad', '$10'], ['Iced tea', '$2.50']], Dinner: [['Fajita plate', '$18'], ['Chicken-fried steak', '$16'], ['Pecan pie', '$6']] } as Record<string, string[][]>;
+        const tv = (src: string) =>
+          src === 'game' ? '<span class="g"><b>HOME 21</b><b>AWAY 17</b><em>3rd quarter</em></span>'
+          : src === 'menu' ? `<span class="m"><b>${st.part}</b>${menu[st.part].map(([n, p]) => `<span>${n}<em>${p}</em></span>`).join('')}</span>`
+          : '<span class="n"><b>Local news</b><em>Weather at 6</em></span>';
+        function render() {
+          const src = st.game ? 'game' : st.src;
+          root!.querySelectorAll<HTMLElement>('[data-scr="0"],[data-scr="1"]').forEach((s) => { s.dataset.src = src; s.innerHTML = tv(src); });
+          const m = root!.querySelector<HTMLElement>('[data-scr="menu"]')!;
+          m.innerHTML = `<span class="m"><b>${st.part}</b>${menu[st.part].map(([n, p]) => `<span>${n}<em>${p}</em></span>`).join('')}</span>`;
+          const c = root!.querySelector<HTMLElement>('[data-scr="cams"]')!;
+          c.dataset.on = String(st.cams);
+          c.innerHTML = st.cams ? ['Register', 'Door', 'Bar', 'Patio'].map((n) => `<span><i></i>${n}</span>`).join('') : '<span class="off">Cameras paused</span>';
+          const bar = st.game ? Math.max(st.bar, 8) : st.bar;
+          root!.querySelector('[data-chip="music"]')!.textContent = `Music: bar ${bar}/10, patio ${st.patio ? 'on' : 'off'}`;
+          root!.querySelector('[data-chip="wifi"]')!.textContent = st.wifi ? 'Guest Wi-Fi on, kept apart from the POS' : 'Guest Wi-Fi off';
+          root!.querySelector('[data-chip="cams"]')!.textContent = st.cams ? '4 cameras recording on site' : 'Recording paused';
+          root!.querySelectorAll<HTMLButtonElement>('.sw').forEach((b) => b.setAttribute('aria-checked', String(st[b.dataset.k as 'game'])));
+          root!.querySelectorAll<HTMLButtonElement>('[data-src]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.src === src)));
+          root!.querySelectorAll<HTMLButtonElement>('[data-part]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.part === st.part)));
+          (root!.querySelector('[data-k="bar"]') as HTMLInputElement).value = String(bar);
+        }
+        root.querySelectorAll<HTMLButtonElement>('.sw').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.k as 'game'; st[k] = !st[k]; render(); }));
+        root.querySelectorAll<HTMLButtonElement>('[data-src]').forEach((b) => b.addEventListener('click', () => { st.game = false; st.src = b.dataset.src!; render(); }));
+        root.querySelectorAll<HTMLButtonElement>('[data-part]').forEach((b) => b.addEventListener('click', () => { st.part = b.dataset.part!; render(); }));
+        root.querySelector<HTMLInputElement>('[data-k="bar"]')!.addEventListener('input', (e) => { st.bar = Number((e.target as HTMLInputElement).value); render(); });
+        render();
+      }
+      // entrances: content is visible without script; with it, tiles rise in once as they enter
+      document.documentElement.classList.add('js');
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.sec > *, .cell, .proof > *, .close > *').forEach((el, i) => { (el as HTMLElement).style.setProperty('--d', `${(i % 4) * 70}ms`); io.observe(el); });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #0e0b0a;
+    --surface: #1a1513;
+    --surface-2: #241d1a;
+    --ink: #f7f2ea;
+    --muted: #b9ada3;
+    --accent: #f1b71c;
+    --accent-ink: #1a0702;
+    --paper: #faf5ea;
+    --paper-ink: #1a0702;
+    --led: #6fd3a6;
+    --gap: 8px;
+    --r: 8px;
+    --f: 'Switzer', 'Inter Variable', system-ui, sans-serif;
+    --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+    --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+    --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+    --step-name: min(9.5vw, 17svh);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html:has(body.t) { overflow-x: clip; }
+  body.t { overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 var(--step-body)/1.5 var(--f); letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; }
+  .t img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .t a { color: inherit; }
+  .t :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .tile { border-radius: var(--r); overflow: hidden; }
+  .h { font-size: var(--step-head); font-weight: 600; letter-spacing: -0.04em; line-height: 0.95; }
+
+  /* hero board */
+  .board { display: grid; gap: var(--gap); padding: var(--gap); grid-template-columns: 60px 1fr 1fr auto; grid-template-rows: 60px minmax(0, 1fr) minmax(0, 1fr); height: 100svh; min-height: 640px; grid-template-areas: 'logo nav nav act' 'name name wall wall' 'mark mark say gold'; }
+  .t-logo { grid-area: logo; display: grid; place-items: center; background: var(--paper); padding: 6px; }
+  .t-logo img { object-fit: contain; }
+  .t-nav { grid-area: nav; display: flex; align-items: center; gap: 2rem; padding-left: calc(50% - 60px); background: var(--surface); font-weight: 500; font-size: var(--step-small); }
+  .t-nav a { text-decoration: none; padding: 0.6rem 0; }
+  .t-nav a:hover { color: var(--accent); }
+  .t-act { grid-area: act; display: grid; place-items: center; padding: 0 1.5rem; background: var(--accent); color: var(--accent-ink) !important; font-weight: 600; text-decoration: none; font-size: var(--step-small); }
+  .t-name { grid-area: name; display: flex; align-items: flex-end; padding: 24px; background: var(--paper); color: var(--paper-ink); font-size: var(--step-name); font-weight: 600; letter-spacing: -0.05em; line-height: 0.85; }
+  .t-photo { position: relative; background: var(--surface); }
+  .t-photo--wall { grid-area: wall; }
+  .t-photo--mark { grid-area: mark; }
+  .t-photo--mark img { object-position: 50% 22%; }
+  .t-photo--mark figcaption { position: absolute; left: 0; bottom: 0; padding: 10px 14px; background: var(--paper); color: var(--paper-ink); font-size: var(--step-small); font-weight: 500; border-top-right-radius: var(--r); }
+  .t-say { grid-area: say; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 24px; background: var(--surface-2); font-size: var(--step-lead); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500; }
+  .t-say-call { font-size: var(--step-small); font-weight: 600; letter-spacing: 0; color: var(--accent) !important; }
+  .t-gold { grid-area: gold; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 24px; background: var(--accent); color: var(--accent-ink) !important; text-decoration: none; font-size: var(--step-lead); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500; min-width: 0; }
+  .t-gold-go { align-self: flex-start; padding: 0.7rem 1.1rem; background: var(--accent-ink); color: var(--accent); border-radius: var(--r); font-size: var(--step-small); font-weight: 600; letter-spacing: 0; transition: translate 160ms ease-out; }
+  .t-gold:hover .t-gold-go { translate: 0 -2px; }
+  .board { grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'logo nav nav act' 'name name wall wall' 'mark mark say gold'; }
+
+  /* sections */
+  .sec { padding: clamp(96px, 12vw, 180px) clamp(8px, 4vw, 64px) 0; max-width: 1440px; margin-inline: auto; }
+  .sub, .lead { max-width: 40rem; margin-top: 1rem; color: var(--ink); }
+  .lead { font-size: var(--step-lead); line-height: 1.35; letter-spacing: -0.02em; }
+  .note { margin-top: 1rem; color: var(--muted); font-size: var(--step-small); }
+
+  /* live control panel */
+  .demo { display: grid; grid-template-columns: 62fr 38fr; margin-top: 2.5rem; border-radius: 12px; overflow: hidden; background: var(--surface); max-width: 1100px; }
+  .demo-room { padding: 20px; background: #070505; display: grid; gap: 14px; align-content: start; }
+  .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .scr { aspect-ratio: 16 / 9; border-radius: 6px; border: 4px solid #2b2422; background: #12305c; color: #fff; display: grid; place-items: center; overflow: hidden; font-size: clamp(0.8125rem, 1.2vw, 1rem); }
+  .scr[data-src='game'] { background: #1f6b35; }
+  .scr[data-src='menu'], .scr--menu { background: #1d4f4a; }
+  .scr .g { display: grid; justify-items: center; gap: 2px; } .scr .g b { font-weight: 600; } .scr .g em { font-style: normal; opacity: 0.8; }
+  .scr .n { display: grid; justify-items: center; } .scr .n em { font-style: normal; opacity: 0.8; }
+  .scr .m { display: grid; gap: 2px; width: 82%; } .scr .m b { font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; } .scr .m span { display: flex; justify-content: space-between; gap: 8px; } .scr .m em { font-style: normal; }
+  .scr--cams { background: #111; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; place-items: stretch; }
+  .scr--cams span { display: flex; align-items: flex-end; gap: 4px; padding: 4px 6px; background: #2a2a2a; border-radius: 3px; font-size: 0.8125rem; }
+  .scr--cams i { width: 7px; height: 7px; border-radius: 50%; background: #e5484d; margin-bottom: 4px; }
+  .scr--cams .off { grid-column: 1 / -1; display: grid; place-items: center; background: none; }
+  .chips { list-style: none; padding: 0; display: grid; gap: 6px; font-size: var(--step-small); }
+  .chips li { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+  .chips li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--led); }
+  .demo-ctl { display: grid; align-content: start; padding: 12px 20px 20px; background: var(--surface-2); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; font-size: 0.9375rem; font-weight: 500; }
+  .sw { position: relative; width: 48px; height: 28px; border: 0; border-radius: 14px; background: #4a403b; cursor: pointer; transition: background-color 160ms ease-out; flex: none; }
+  .sw::after { content: ''; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: translate 160ms ease-out; }
+  .sw[aria-checked='true'] { background: var(--led); }
+  .sw[aria-checked='true']::after { translate: 20px 0; }
+  .seg { display: flex; background: #3a312d; border-radius: 8px; padding: 3px; }
+  .seg button { border: 0; background: none; color: var(--ink); font: 500 0.875rem/1 var(--f); padding: 0.55rem 0.7rem; border-radius: 6px; cursor: pointer; min-height: 36px; }
+  .seg button[aria-pressed='true'] { background: var(--paper); color: var(--paper-ink); }
+  .row input[type='range'] { width: 46%; accent-color: var(--led); }
+  .demo-link { margin-top: 12px; font-size: var(--step-small); font-weight: 500; }
+
+  /* who we wire: staggered fragment cells */
+  .cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 3.5rem; }
+  .cell { display: flex; flex-direction: column; justify-content: space-between; min-height: 420px; border-radius: var(--r); background: var(--surface); text-decoration: none; overflow: hidden; transition: background-color 160ms ease-out; }
+  .cell:hover { background: var(--surface-2); }
+  .cell:nth-child(n + 4) { flex-direction: column-reverse; }
+  .cell--flip { flex-direction: column-reverse; }
+  .cell:nth-child(n + 4).cell--flip { flex-direction: column; }
+  .cell-text { display: grid; gap: 8px; padding: 24px; }
+  .cell-text strong { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
+  .cell-text span { color: var(--muted); }
+  .frag { margin: 0 0 0 24px; padding: 18px; background: #070505; border-radius: var(--r) 0 0 var(--r); font-size: 0.875rem; }
+  .cell--flip .frag { margin: 0 24px 0 0; border-radius: 0 var(--r) var(--r) 0; }
+  .f-zones, .f-vlan, .f-menu { display: grid; gap: 10px; }
+  .f-zone { display: grid; grid-template-columns: 6rem 1fr 2rem; align-items: center; gap: 10px; }
+  .f-zone b, .f-vlan b { font-weight: 500; }
+  .f-zone i { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--led) calc(var(--v) * 10%), #3a312d 0); } /* taste-skill-ignore: a level meter */
+  .f-zone em, .f-vlan em, .f-menu em { font-style: normal; color: var(--muted); }
+  .f-meet { display: grid; gap: 12px; justify-items: start; }
+  .f-meet-btn { padding: 0.75rem 1.2rem; border-radius: 8px; background: var(--led); color: #062b1b; font-weight: 600; }
+  .f-ok { color: var(--muted); }
+  .f-cams { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .f-cams span { display: flex; align-items: flex-end; gap: 6px; aspect-ratio: 16 / 10; padding: 8px; border-radius: 4px; background: #2a2a2a; }
+  .f-cams i { width: 7px; height: 7px; margin-bottom: 5px; border-radius: 50%; background: #e5484d; }
+  .f-menu { padding: 12px; border-radius: 6px; background: #1d4f4a; } .f-menu b { color: #fff; } .f-menu em { color: #fff !important; } .f-menu span { display: flex; justify-content: space-between; }
+  .f-vlan span { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 6px; background: #1d1816; }
+  .f-ports { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .f-ports span { display: grid; justify-items: center; gap: 6px; font-size: 0.8125rem; }
+  .f-ports i { width: 100%; aspect-ratio: 1.2; border-radius: 4px; background: #000; box-shadow: inset 0 0 0 3px #3d3631; position: relative; }
+  .f-ports i::after { content: ''; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--led); }
+
+  /* proof board */
+  .proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+  .p-head { grid-column: span 2; padding: 24px; background: var(--accent); color: var(--accent-ink); font-size: clamp(2rem, 3vw, 3rem); font-weight: 600; letter-spacing: -0.04em; line-height: 0.95; min-height: 200px; }
+  .p-quote { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 24px; background: var(--surface); }
+  .p-quote p { font-size: var(--step-lead); line-height: 1.3; letter-spacing: -0.02em; font-weight: 500; }
+  .p-quote footer { color: var(--muted); font-size: var(--step-small); }
+  .p-quote--big { grid-column: span 2; grid-row: span 2; background: var(--paper); color: var(--paper-ink); }
+  .p-quote--big p { font-size: clamp(1.375rem, 1.7vw, 1.75rem); line-height: 1.25; }
+  .p-quote--big footer { color: #6b4a33; }
+  .p-photo { aspect-ratio: 3 / 2; }
+  .p-brand { display: flex; align-items: flex-start; padding: 24px; background: var(--surface-2); font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; aspect-ratio: 3 / 2; }
+
+  /* about */
+  .about { display: grid; grid-template-columns: 8fr 4fr; gap: 16px; margin-top: 72px; }
+  .a-photo { aspect-ratio: 16 / 10; }
+  .a-over { position: absolute; top: 0; right: 0; width: 320px; padding: 20px; background: var(--paper); color: var(--paper-ink); border-bottom-left-radius: var(--r); }
+  .a-side { display: grid; gap: 16px; align-content: start; }
+  .a-map { display: grid; gap: 8px; padding: 20px; background: var(--surface-2); }
+  .a-map svg path { fill: #3a2a20; }
+  .a-map svg circle { fill: var(--accent); }
+  .a-map span { font-weight: 500; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .facts dt { color: var(--muted); font-size: var(--step-small); }
+  .facts dd { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; }
+
+  /* close: action tile cropped from a longer row */
+  .close { display: grid; grid-template-columns: 2fr 8fr 2fr; gap: 14px; margin-top: clamp(96px, 12vw, 180px); margin-inline: -24px; }
+  .close > * { min-height: 360px; }
+  .c-mid { display: grid; align-content: center; justify-items: start; gap: 1.25rem; padding: 40px; background: var(--accent); color: var(--accent-ink); }
+  .c-mid p { max-width: 34rem; }
+  .btn { padding: 0.95rem 1.4rem; border-radius: var(--r); background: var(--accent-ink); color: var(--accent) !important; font-weight: 600; text-decoration: none; transition: translate 160ms ease-out; }
+  .btn:hover { translate: 0 -2px; }
+  .c-r { background: var(--surface-2); }
+
+  /* footer: the name built from blocks */
+  .foot { padding: clamp(96px, 10vw, 160px) var(--gap) 24px; }
+  .blocks { display: flex; align-items: flex-end; gap: 4px; height: 34svh; min-height: 200px; }
+  .blk { flex: 1; height: var(--h); display: grid; place-items: end center; padding-bottom: 0.5rem; border-radius: 4px; background: var(--surface-2); color: var(--ink); font-size: clamp(2.5rem, 9vw, 9rem); font-weight: 600; line-height: 0.8; letter-spacing: -0.05em; -webkit-text-stroke: 0; }
+  .blk:nth-child(odd) { background: var(--paper); color: var(--paper-ink); }
+  .blk:last-child, .blk:nth-last-child(2) { background: var(--accent); color: var(--accent-ink); }
+  .gap { width: 3vw; }
+  .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; margin-top: 56px; }
+  .foot-row nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  .foot-row a, .foot-row p { text-decoration: none; font-size: 0.9375rem; }
+  .foot-row a:hover { color: var(--accent); }
+  .small { margin-top: 2rem; color: var(--muted); font-size: var(--step-small); }
+
+  /* motion: the hero photo opens like a shutter; parts of each section rise in once */
+  @media (prefers-reduced-motion: no-preference) {
+    .shutter img { animation: shut 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes shut { from { clip-path: inset(0 0 0 100%); scale: 1.12; } to { clip-path: inset(0 0 0 0); scale: 1; } }
+    .js .sec > *, .js .cell, .js .proof > *, .js .close > * { opacity: 0; translate: 0 24px; transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms), translate 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms); }
+    .js .in { opacity: 1 !important; translate: 0 0 !important; }
+    .t-photo--mark img { animation: drift 18s ease-in-out infinite alternate; }
+    @keyframes drift { to { scale: 1.06; } }
+  }
+
+  /* phone: its own board */
+  @media (max-width: 899px) {
+    .board { height: auto; min-height: 0; grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 52px auto auto auto auto; grid-template-areas: 'logo nav nav' 'name name name' 'wall wall wall' 'say say say' 'gold gold gold' 'mark mark mark'; gap: 6px; padding: 6px; }
+    .t-nav { padding-left: 16px; gap: 1rem; overflow: hidden; }
+    .t-nav a:nth-child(-n + 3) { display: none; }
+    .board { grid-template-columns: 52px minmax(0, 1fr) auto; grid-template-areas: 'logo nav act' 'name name name' 'wall wall wall' 'say say say' 'gold gold gold' 'mark mark mark'; }
+    .t-act { padding: 0 1rem; }
+    .t-name { min-height: 30svh; font-size: 22vw; }
+    .t-photo--wall { aspect-ratio: 4 / 3; }
+    .t-photo--mark { aspect-ratio: 4 / 5; }
+    .demo { grid-template-columns: 1fr; }
+    .cells { grid-template-columns: 1fr; }
+    .cell, .cell:nth-child(n + 4), .cell--flip, .cell:nth-child(n + 4).cell--flip { flex-direction: column; min-height: 0; gap: 8px; }
+    .cell .frag { margin: 0 0 24px 24px; }
+    .cell--flip .frag { margin: 0 24px 24px 0; }
+    .proof { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .p-head, .p-quote--big { grid-column: 1 / -1; grid-row: auto; min-height: 0; }
+    .p-quote { grid-column: 1 / -1; }
+    .p-brand { font-size: 1.25rem; }
+    .about { grid-template-columns: 1fr; }
+    .a-photo { aspect-ratio: 4 / 3; overflow: visible; }
+    .a-over { position: static; width: auto; margin-top: 8px; border-radius: var(--r); }
+    .close { grid-template-columns: 1fr 1fr; margin-inline: 0; padding-inline: 6px; gap: 6px; }
+    .c-mid { grid-column: 1 / -1; order: -1; min-height: 300px; padding: 28px; }
+    .c-l, .c-r { min-height: 120px; }
+    .blocks { height: 22svh; min-height: 120px; }
+    .blk { font-size: 11vw; }
+  }
+</style>
