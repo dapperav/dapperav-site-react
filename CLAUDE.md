@@ -81,6 +81,13 @@ Tool-productization ideas parked ~12 months. **Willing to spend on Google Local 
   `/business/{slug}` commercial pages. (`/work` was removed 2026-11-19 and redirects to /business/.)
   `/review` redirects to the Google write-a-review form (use this URL in review asks).
   `/contact` `/portfolio` `/pricing` `/calculator` redirect from the old site.
+- **Homepage = tech-forward board (2026-11-30, Mark's pick over owner-forward):** near-black #0e0b0a + gold,
+  Inter only, a board of tiles with 8px gaps (logo / nav / Book tiles, the name, a sports-bar photo, Mark's
+  portrait, the h1 statement, a gold survey tile), then: one control panel for a sample bar (the live thing),
+  "Who we wire" (six cells, each with a small working screen), real reviews + gear names as tiles, "One person,
+  start to finish", the cropped action row, and a footer whose name is built from blocks (all the old footer's
+  links). `src/pages/index.astro` + `src/styles/home-board.css`; Layout `bare` + `bodyClass="t"` drops the
+  site Nav/Footer for this page only. Every other page still uses the design language below.
 - **Design language (2026-11-19, "taste" pass):** logo-verified tokens in `design-system/tokens.css`
   (brown #531b0a, gold #f1b71c, cream #f2dfbb; buttons/pills/fields in `design-system/components.css`),
   Fraunces + Inter. design-taste-frontend house rules apply: flat colour, no resting shadows, no
@@ -166,6 +173,12 @@ https://dapperav.com, same description/tagline.
 > Add a dated entry for EVERY meaningful change (site PR, social/profile edit, Google/citation
 > change, strategy decision). Newest first.
 
+- **2026-11-30** — New homepage. Mark said the site "just ain't doing it for me" (doesn't look like
+  AV/IT, too busy and long, no proof or personality, not exciting). Two real mockups were built
+  (tech-forward and owner-forward, branch `mockup/homepage-v2`, not merged); Mark picked tech-forward. The
+  homepage is now the tile board described under "The site". Removed with the old homepage: `HomeSections`,
+  `HeroTabs`, `RackMap` (and their CSS). The rack map's survey-list builder is gone with it; the control
+  panel replaces it as the homepage's live thing. AreaMap stays on the city pages.
 - **2026-11-25** — Fun pass 3 (Mark: "all six"): `CamPlanner` on /business/retail-showrooms/ (drag and aim
   up to 3 cameras on a sample shop; shelves block the view; front door / register / aisles / back door turn
   green; "Book a survey for this layout" → ?details=), `MenuBoard` on /business/digital-signage/ (type a name +
@@ -457,6 +470,8 @@ https://dapperav.com, same description/tagline.
 
 > Keep this list honest and ordered. When Mark asks "what needs to be done next?", read from here.
 
+0. **Carry the tech-forward look to the other pages (ask Mark):** the homepage is the new board; /business,
+   the six /business/* pages, /services, /quote and the city pages still use the cream/brown look.
 0. **Site upgrade:** brand system, the calm card layout and the glass pass are live on every page, and the
    footer is rebuilt (2026-11-21). Nextdoor hours still say M–F 8–6: change to 9–5 at business.nextdoor.com
    (Mark's login; Claude can drive the browser once he's signed in). Next: Mark's real install photos to replace the stock pictures in the industry cards, and a real
