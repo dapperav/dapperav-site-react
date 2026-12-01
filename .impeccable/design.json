@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T19:30:00Z",
+  "title": "Design System: Dapper AV Solutions",
+  "extensions": {
+    "colorMeta": {
+      "booking-gold": { "role": "primary", "displayName": "Booking Gold" },
+      "white": { "role": "neutral", "displayName": "White" },
+      "warm-cream-band": { "role": "neutral", "displayName": "Warm Cream Band" },
+      "espresso-ink": { "role": "neutral", "displayName": "Espresso Ink" },
+      "cocoa-text": { "role": "neutral", "displayName": "Cocoa Text" },
+      "espresso-panel": { "role": "neutral", "displayName": "Espresso Panel" },
+      "paper-cream": { "role": "neutral", "displayName": "Paper Cream" },
+      "gold-text": { "role": "neutral", "displayName": "Gold Text" },
+      "rust-error": { "role": "neutral", "displayName": "Rust Error" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Homepage hero only." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings." },
+      "title": { "displayName": "Title", "purpose": "Card, tile and step titles." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs." },
+      "label": { "displayName": "Label", "purpose": "The service tags in the homepage hero only." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "hero-drift", "value": "24s ease-in-out infinite alternate", "purpose": "The homepage hero photo slowly scales and drifts; off under reduced motion." },
+      { "name": "hero-rise", "value": "900ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Hero words settle in once at load, staggered 90ms." },
+      { "name": "hover", "value": "160-200ms ease", "purpose": "Button and card lift on hover (mouse only)." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "959px" },
+      { "name": "phone", "value": "560px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Books a survey or a quote. The only gold-filled element.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Book a free site survey</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #f1b71c; color: #2a0c03; font: 650 1rem/1 'Plus Jakarta Sans Variable', system-ui, sans-serif; text-decoration: none; transition: background-color 160ms ease, translate 160ms ease; } .ds-btn:hover { background: #f6c544; translate: 0 -1px; } .ds-btn:focus-visible { outline: 3px solid #f1b71c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on espresso panels.",
+      "html": "<div style=\"background:#2f0e04;padding:20px;border-radius:16px\"><a class=\"ds-ghost\" href=\"#\">See what we install</a></div>",
+      "css": ".ds-ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1.5px solid rgb(250 245 234 / 0.45); border-radius: 999px; color: #faf5ea; font: 650 1rem/1 'Plus Jakarta Sans Variable', system-ui, sans-serif; text-decoration: none; } .ds-ghost:hover { border-color: #faf5ea; }"
+    },
+    {
+      "name": "Photo Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A kind of business: stock photo, title, one line, underlined link.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-img\"></span><span class=\"ds-card-body\"><strong>Restaurants &amp; bars</strong><span>TV walls, music by zone and a POS network kept apart from guest Wi-Fi.</span><span class=\"ds-card-go\">See what we install</span></span></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; width: 320px; overflow: hidden; border: 1px solid rgb(42 12 3 / 0.1); border-radius: 16px; background: #fff; color: #2a0c03; text-decoration: none; font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif; transition: translate 200ms ease, border-color 200ms ease; } .ds-card:hover { translate: 0 -3px; border-color: rgb(42 12 3 / 0.22); } .ds-card-img { aspect-ratio: 16 / 10; background: #5e4433; } .ds-card-body { display: grid; gap: 6px; padding: 20px 22px 22px; } .ds-card-body strong { font-size: 1.1875rem; font-weight: 700; } .ds-card-body > span { color: #5e4433; font-size: 0.97rem; } .ds-card-go { color: #2a0c03 !important; font-weight: 650; text-decoration: underline; text-decoration-color: #f1b71c; text-decoration-thickness: 2px; text-underline-offset: 4px; }"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Floating white pill. No phone number; one gold button.",
+      "html": "<header class=\"ds-nav\"><strong>Dapper AV</strong><nav><a href=\"#\">Business</a><a href=\"#\">Homes</a><a href=\"#\">How it works</a><a href=\"#\">About</a></nav><a class=\"ds-nav-btn\" href=\"#\">Book a free survey</a></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 10px 10px 18px; border: 1px solid rgb(42 12 3 / 0.1); border-radius: 999px; background: #fff; color: #2a0c03; font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif; } .ds-nav nav { display: flex; gap: 28px; font-size: 0.94rem; font-weight: 550; } .ds-nav a { color: inherit; text-decoration: none; } .ds-nav nav a:hover { color: #7a5200; } .ds-nav-btn { padding: 11px 18px; border-radius: 999px; background: #f1b71c; font-weight: 650; font-size: 0.94rem; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Request form input.",
+      "html": "<label class=\"ds-label\">Name <span>(required)</span><input class=\"ds-field\" placeholder=\"Your name\"></label>",
+      "css": ".ds-label { display: grid; gap: 6px; width: 320px; color: #2a0c03; font: 650 0.94rem/1.4 'Plus Jakarta Sans Variable', system-ui, sans-serif; } .ds-label span { color: #5e4433; font-weight: 450; } .ds-field { min-height: 50px; padding: 12px 14px; border: 1.5px solid rgb(42 12 3 / 0.22); border-radius: 12px; background: #fff; font: 400 16px/1.4 inherit; } .ds-field:focus { border-color: #2a0c03; outline: none; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Clean Install",
+    "overview": "The site should look like a Dapper AV job looks when it is finished: level, tidy, nothing hanging out, every cable inside the wall. Mostly white and warm cream, with one rounded espresso panel at the top of each page and gold saved for the button that books a survey. Pages are short and calm; each section says one thing, and space and large plain type do the work that gadgets and effects used to do.",
+    "keyCharacteristics": [
+      "White and warm-cream sections; espresso only for the hero panel, dark quote and closing panel.",
+      "Gold appears only on booking buttons and small accents (step numbers, check marks, link underlines).",
+      "One typeface, Plus Jakarta Sans, heavy and tight for headings, plain for body.",
+      "Rounded photo cards, pill buttons, generous section spacing.",
+      "Real photos labeled honestly; stock is always marked \"stock, not a Dapper AV job\"."
+    ],
+    "rules": [
+      { "name": "The One Gold Rule", "body": "Gold fill means \"book a survey\". If a gold button does anything else, it is wrong.", "section": "colors" },
+      { "name": "The Mostly Light Rule", "body": "A page is mostly white and cream. Espresso is a panel, never a whole page.", "section": "colors" },
+      { "name": "The Two Lines Rule", "body": "Section headings stay short enough to fit in two lines on a desktop.", "section": "typography" },
+      { "name": "The No-Shadow Rule", "body": "Nothing rests on a shadow. If something needs to stand out, give it a different ground.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do end every page with one clear way to request a survey.",
+      "Do label every stock or found photo as not a Dapper AV job, and prefer the owner's real install photos when they exist.",
+      "Do keep pages short: one idea per section, left-aligned heads, plenty of space.",
+      "Do keep the one slow hero moment and respect reduced motion."
+    ],
+    "donts": [
+      "Don't add interactive toys, planners, maps, games or sounds.",
+      "Don't put the phone number in the header or make \"call us\" the main action.",
+      "Don't make a page dark, or use gold for anything but booking.",
+      "Don't add shadows, glass, gradients or textures.",
+      "Don't invent reviews, statistics, logos, prices for commercial work, or credentials."
+    ]
+  }
+}

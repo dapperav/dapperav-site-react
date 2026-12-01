@@ -1,5 +1,8 @@
 # Dapper AV Solutions — Project Context & Log
 
+> **Design rules:** `DESIGN.md` (the clean-and-light system, North Star "The Clean Install") and `PRODUCT.md`
+> (users, purpose, honesty rules) at the repo root. Read both before any page or style change.
+
 > **Read this first.** This file is the single source of truth for everything Claude has built
 > and decided with Mark for Dapper AV. **Every session that changes anything — site, socials,
 > Google, citations, strategy — must update the Changelog and Open Items sections of this file
@@ -169,6 +172,9 @@ https://dapperav.com, same description/tagline.
 > Add a dated entry for EVERY meaningful change (site PR, social/profile edit, Google/citation
 > change, strategy decision). Newest first.
 
+- **2026-12-01** — Design guide written (Mark: "Yes, write it"): `PRODUCT.md` (who the site is for, what it must
+  do, honesty rules, brand commitments including no phone in the header and no toys) and `DESIGN.md` (tokens,
+  type, layout, components, do's and don'ts for the clean-and-light system) plus `.impeccable/design.json`.
 - **2026-12-01** — COMPLETE OVERHAUL (Mark: "im not happy with anything. its too busy, too many interactive
   things"). Every page rebuilt clean and light from a real homepage mockup Mark approved, modeled on his two
   reference sites. Deleted: every interactive toy (TV planner, rack map, camera planner, menu board, meeting
@@ -520,6 +526,4 @@ https://dapperav.com, same description/tagline.
    NAP identical.
 10. **Care-plan specifics:** when Mark settles what each plan includes (backups, MFA, camera retention
     days), add them; never publish prices.
-11. **Design guide:** impeccable offered to write PRODUCT.md + DESIGN.md for this site; Mark said yes, then
-    asked for the overhaul. Write them for the clean-and-light system now that it's settled.
 12. **First care-plan client** — the MSP engine needs a lighthouse customer.
