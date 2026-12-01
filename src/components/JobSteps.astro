@@ -1,40 +1,27 @@
 ---
-/** How a job goes: four steps as units in a server rack (each link light comes on as it scrolls in), then one booking button. */
-interface Props { href?: string; heading?: string; alt?: boolean; }
-const { href = `/quote/?service=${encodeURIComponent('Commercial AV')}`, heading = 'How a job goes', alt = false } = Astro.props;
+/** How a job goes: four plain steps on the cream band. */
+interface Props {
+  heading?: string;
+  href?: string;
+}
+const { heading = 'How a job goes', href } = Astro.props;
 const steps = [
-  { title: 'Send the request form', body: 'A few lines about the space. You hear back within one business day.' },
-  { title: 'Free site survey', body: '30–45 minutes on site. We walk the space and note every screen, drop and camera angle.' },
-  { title: 'Itemized proposal', body: 'Equipment options at honest prices, every line priced before anything is installed.' },
-  { title: 'Install, then support', body: 'Before open, after close or on weekends. Afterward the same company looks after it.' },
+  { t: 'Send a few lines', b: 'Tell us about the space. You hear back within one business day.' },
+  { t: 'Free site survey', b: '30–45 minutes on site. Every screen, drop and camera angle noted.' },
+  { t: 'Itemized proposal', b: 'Each line priced in writing before anything is installed.' },
+  { t: 'Install, then support', b: 'Before you open, after close or on a weekend. Then we look after it.' },
 ];
 ---
 
-<section class:list={["section section--split", { "section--alt": alt }]} id="how" aria-labelledby="how-title">
-  <div class="container">
-    <div class="home-head">
-      <h2 class="h2" id="how-title">{heading}</h2>
-      <p class="lede">Scheduled around your hours: before open, after close or on a weekend.</p>
+<section class="band" id="how" aria-labelledby="how-title">
+  <div class="sec">
+    <div class="head">
+      <h2 id="how-title">{heading}</h2>
+      <p>Scheduled around your hours. No surprises on the bill.</p>
     </div>
-    <ol class="rack">
-      {
-        steps.map((s, i) => (
-          <li class="rack-unit">
-            <span class="rack-led" aria-hidden="true" />
-            <span class="rack-num" aria-hidden="true">{i + 1}</span>
-            <div class="rack-text">
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </div>
-            <span class="rack-ports" aria-hidden="true">
-              {[0, 1, 2, 3].map((k) => <i class:list={{ on: k <= i }} />)}
-            </span>
-          </li>
-        ))
-      }
+    <ol class="steps">
+      {steps.map((s) => <li><strong>{s.t}</strong><span>{s.b}</span></li>)}
     </ol>
-    <div class="home-cta-row">
-      <a class="btn btn--primary btn--lg" href={href}>Book a free site survey</a>
-    </div>
+    {href && <a class="btn btn-gold" href={href}>Book a free site survey</a>}
   </div>
 </section>

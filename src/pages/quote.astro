@@ -5,7 +5,6 @@
  */
 import Layout from '../layouts/Layout.astro';
 import { site, serviceAreas, quoteFormOptions, WEB3FORMS_ACCESS_KEY } from '../data/site';
-import '../styles/home.css';
 import OpenNow from '../components/OpenNow.astro';
 ---
 
@@ -13,19 +12,17 @@ import OpenNow from '../components/OpenNow.astro';
   title="Request a Free Site Survey or Quote | Dapper AV"
   description="Free site survey and itemized quote for commercial AV, networks and managed IT, or home AV, in Fort Bend County. Reply within one business day."
 >
-  <section class="quote-page" aria-labelledby="quote-title">
-    <div class="container">
-      <div class="home-head quote-head">
-        <h1 class="quote-title" id="quote-title">Book a free site survey</h1>
-        <p class="lede">
-          Tell us about the space. We reply within one business day to set a time for
-          a free 30–45 minute visit.
-        </p>
-      </div>
+  <section class="sec" aria-labelledby="quote-title">
+    <div class="head">
+      <h1 class="quote-title" id="quote-title">Book a free site survey</h1>
+      <p>
+        Tell us about the space. We reply within one business day to set a time for
+        a free 30–45 minute visit.
+      </p>
     </div>
-    <div class="container quote-grid">
+    <div class="quote-grid">
       <div>
-        <div class="quote-card">
+        <div class="form-card">
           <div>
             <form id="quote-form" novalidate>
               <div class="form-grid">
@@ -89,7 +86,7 @@ import OpenNow from '../components/OpenNow.astro';
               <p id="qf-hint" class="form-hint hidden" role="alert"></p>
 
               <div class="form-submit">
-                <button type="submit" id="qf-submit" class="btn btn--primary btn--lg">Send request</button>
+                <button type="submit" id="qf-submit" class="btn btn-gold">Send request</button>
                 <p>We only use your details to answer this request. No newsletters, no spam.</p>
               </div>
             </form>
@@ -114,12 +111,12 @@ import OpenNow from '../components/OpenNow.astro';
         </div>
       </div>
 
-      <aside class="quote-aside quote-aside-card on-dark" aria-label="About the reply">
+      <aside class="aside" aria-label="About the reply">
         <div>
           <div class="aside-block">
             <div class="aside-owner">
               <div>
-                <p class="aside-owner-name">Dapper AV Solutions</p>
+                <h2>Dapper AV Solutions</h2>
                 <p>Local to Fort Bend County</p>
               </div>
             </div>
@@ -130,15 +127,15 @@ import OpenNow from '../components/OpenNow.astro';
             </ul>
           </div>
           <div class="aside-block">
-            <h2 class="aside-title">What happens next</h2>
-            <ol class="aside-list aside-steps">
+            <h2>What happens next</h2>
+            <ol>
               <li>A reply within one business day.</li>
               <li>A free 30–45 minute visit at a time that suits you.</li>
               <li>An itemized quote in writing, before anything is installed.</li>
             </ol>
           </div>
           <div class="aside-block">
-            <h2 class="aside-title">Where we work</h2>
+            <h2>Where we work</h2>
             {
               serviceAreas.map((a) => (
                 <p class="aside-list">

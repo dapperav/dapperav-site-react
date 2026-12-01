@@ -1,61 +1,51 @@
 ---
-/** Proof as a board of tiles: the two real Google reviews, a camera photo (stock) and the gear we install. */
+/** Real reviews, real work: the two Google reviews (from the nightly sync) and Mark's two real installs. */
 import { Image } from 'astro:assets';
-import poleCams from '../assets/stock/pole-cameras.jpg';
+import fireplace from '../assets/gallery/fireplace-mount.jpg';
+import hifi from '../assets/gallery/hifi-rack.jpg';
 import reviewsData from '../data/reviews.json';
 
 interface Props {
-  heading?: string;
-  /** the colour field the section sits on */
-  field?: 'espresso' | 'paper';
+  band?: boolean;
 }
-const { heading = 'What customers say', field = 'paper' } = Astro.props;
-const reviews = reviewsData.reviews as { author: string; rating: number; text: string }[];
+const { band = false } = Astro.props;
+const { rating, total } = reviewsData as { rating: number; total: number };
+const reviews = reviewsData.reviews as { author: string; text: string }[];
 const micaela = reviews.find((r) => r.author.startsWith('Micaela'));
 const kenneth = reviews.find((r) => r.author.startsWith('Kenneth'));
-const brands = [
-  { name: 'UniFi', use: 'Wi-Fi, switches, firewalls and cameras' },
-  { name: 'Microsoft 365', use: 'Email, Teams and users, set up and looked after' },
-  { name: 'Sonos', use: 'Music by zone, run from a phone' },
-  { name: 'Samsung', use: 'Commercial displays and menu boards' },
-];
-// the live Google rating, written nightly by the review sync (src/data/reviews.json)
-const { rating, total } = reviewsData as { rating: number; total: number };
 ---
 
-<section class={`band field-${field}`} id="proof" aria-labelledby="proof-title">
-<div class="sec">
-  <div class="proof">
-    <div class="tile p-head rise">
-      <h2 id="proof-title">{heading}</h2>
+<section class:list={{ band }} aria-labelledby="proof-title">
+  <div class="sec">
+    <div class="head head-row">
+      <h2 id="proof-title">Real reviews, real work</h2>
+      {total > 0 && <a class="rating" href="/review/"><strong>{rating.toFixed(1)}</strong> on Google · {total} {total === 1 ? 'review' : 'reviews'}</a>}
+    </div>
+    <div class="proof">
       {
-        total > 0 && (
-          <p class="p-rating">
-            <strong>{rating.toFixed(1)}</strong>
-            <span>on Google, from {total} {total === 1 ? 'review' : 'reviews'}</span>
-            <a href="/review/">Read them</a>
-          </p>
+        micaela && (
+          <blockquote class="quote">
+            <p>“{micaela.text}”</p>
+            <footer>{micaela.author}, speakers for her business · Google review</footer>
+          </blockquote>
         )
       }
+      {
+        kenneth && (
+          <blockquote class="quote quote--dark">
+            <p>“He is methodical and you can see that he cares to do it right… I trust him and you should too.”</p>
+            <footer>{kenneth.author}, home theater · Google review</footer>
+          </blockquote>
+        )
+      }
+      <figure class="work">
+        <Image src={fireplace} alt="A TV and soundbar Dapper AV mounted above a white mantel, no visible wires" widths={[500, 800]} sizes="(min-width: 960px) 22vw, 50vw" />
+        <figcaption>Over-mantel TV and soundbar</figcaption>
+      </figure>
+      <figure class="work">
+        <Image src={hifi} alt="A walnut cabinet with a turntable, reel-to-reel deck and a modern receiver Dapper AV wired in" widths={[500, 800]} sizes="(min-width: 960px) 22vw, 50vw" />
+        <figcaption>Vintage hi-fi, wired for today</figcaption>
+      </figure>
     </div>
-    {
-      micaela && (
-        <blockquote class="tile p-quote p-quote--big rise">
-          <p>“{micaela.text}”</p>
-          <footer>{micaela.author}, speakers for her business · <a href="/review/">Google review</a></footer>
-        </blockquote>
-      )
-    }
-    {
-      kenneth && (
-        <blockquote class="tile p-quote rise">
-          <p>“I trust him and you should too.”</p>
-          <footer>{kenneth.author}, home theater · <a href="/review/">Google review</a></footer>
-        </blockquote>
-      )
-    }
-    <figure class="tile p-photo rise"><Image src={poleCams} alt="Two dome cameras on a pole against the sky (stock photo)" widths={[600, 900]} sizes="(min-width: 900px) 25vw, 50vw" /></figure>
-    {brands.map((b) => <p class="tile p-brand rise"><strong>{b.name}</strong><span>{b.use}</span></p>)}
   </div>
-</div>
 </section>

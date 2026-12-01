@@ -81,23 +81,22 @@ Tool-productization ideas parked ~12 months. **Willing to spend on Google Local 
   `/business/{slug}` commercial pages. (`/work` was removed 2026-11-19 and redirects to /business/.)
   `/review` redirects to the Google write-a-review form (use this URL in review asks).
   `/contact` `/portfolio` `/pricing` `/calculator` redirect from the old site.
-- **Design language = the board (2026-12-01, every page; Mark picked tech-forward 2026-11-30):** near-black
-  #0e0b0a ground, cream #f7f2ea ink, gold #f1b71c only for booking and link lights, Inter only (Fraunces is
-  gone), tiles with 8px gaps and one 8px radius, no glass, no curves, no resting shadows. Shared pieces:
-  `Nav.astro` = header row of three tiles (logo / links / gold Book; phones keep Business, Homes, Book),
-  `Hero.astro` = page top as tiles (paper title tile with the h1, dark lede tile, gold action tile with
-  `goldLine`, optional `photo`), `IndustryCards` = six cells with small working screens (`exclude` frees a
-  cell for "Every business service"), `ProofRow` = review + gear tiles, `CtaBand` = the cropped gold action
-  row, `Footer.astro` = name built from blocks + every link + photo credits (five clicks make the blocks
-  hop). Tokens and all shared tile styles: `src/styles/board.css` (loaded last; it re-points the
-  design-system semantic tokens to dark). Homepage-only parts (first-screen board, control panel, "one
-  person"): `src/styles/home-board.css`. Drawn toy scenes stay on light paper: add their stage selector to
-  the `.paper` list at the end of board.css (it resets the semantic tokens to light), or their text goes
-  cream on cream. Sections rise into place once (`.rise`, transform only, observer in Layout).
-  Colour fields (2026-12-01): sections alternate dark / cream / espresso field tiles; see the changelog.
-- **Taste gate:** `node ~/.claude/skills/design-taste-frontend/scripts/lint.mjs src` and
-  `inspect.mjs <url>` against `npx astro preview`. Known, accepted flags: the cream palette (it's the
-  logo's), the phone dock covering text while scrolling, and too few large photos (no real ones yet).
+- **Design language = clean and light (overhaul, 2026-12-01).** Mark: "too busy, too many interactive things
+  nobody cares about". References he picked: inspiradigitalagency.com (white page, one rounded dark hero panel,
+  simple sections, rounded cards, floating header) and obsidianintelligence.ai (calm, one slow moment). White
+  and warm cream (#f7f2ea) grounds, espresso ink (#2a0c03) and panels (#2f0e04), gold (#f1b71c) only for
+  booking buttons; one family, Plus Jakarta Sans (self-hosted via @fontsource). Cards 16px radius, panels
+  28px, pill buttons. The only motion: the hero photo drifts and the hero words settle in once.
+  **NO interactive toys** (every planner, map, rack, closet, sound and gadget was deleted on 2026-12-01 —
+  don't bring them back). **No phone number in the header**: Mark wants visitors to use the request form;
+  every call to action points at /quote/ (the number stays in the footer and on /quote/). All styles live in
+  `src/styles/light.css`; components: `Nav` (header), `Hero` (panel; `page={false}` centers it, `photo`
+  adds a picture beside the words, `bg` a faint drifting photo), `IndustryCards` (six photo cards, stock,
+  labeled), `ProofRow` (both Google reviews + Mark's two real installs), `JobSteps`, `Faq`, `CtaBand`,
+  `Footer`, `OpenNow`, `Crumbs`. Stock photos always say "stock, not a Dapper AV job".
+- **Checks:** `node ~/.claude/skills/design-taste-frontend/scripts/inspect.mjs <url>` against `npx astro preview`
+  catches overflow, contrast and headline wrapping; the house style itself now follows Mark's references
+  (pill buttons, rounded cards) rather than the taste skill's defaults.
 - **Dev server:** launch.json entry "DapperAV (Astro)", port 4321. Sometimes serves stale
   global.css after many git checkouts — restart it if styles look wrong.
 - **Trailing slashes:** GitHub Pages serves `/services/` and 301s `/services` to it. So
@@ -170,6 +169,13 @@ https://dapperav.com, same description/tagline.
 > Add a dated entry for EVERY meaningful change (site PR, social/profile edit, Google/citation
 > change, strategy decision). Newest first.
 
+- **2026-12-01** — COMPLETE OVERHAUL (Mark: "im not happy with anything. its too busy, too many interactive
+  things"). Every page rebuilt clean and light from a real homepage mockup Mark approved, modeled on his two
+  reference sites. Deleted: every interactive toy (TV planner, rack map, camera planner, menu board, meeting
+  room, tidy closet, music zones, Wi-Fi map, closet hotspots, cable slider, area map, care tabs, doc map, 404
+  patch panel, homepage control panel, sounds), the board/field styles, Inter, and `design-system/` (unused).
+  Header has no phone number (Mark wants the form). Page URLs, schema, the quote form (ids, names, script)
+  and the review sync are unchanged.
 - **2026-12-01** — Colour fields (Mark: "so much black", wanted a skills pass; impeccable colorize + polish).
   The dark board now frames the page (header, page top, footer) and the sections between sit on big field tiles
   from the brand: cream (`field-paper`, also every `.section--alt`) and espresso #531b0a (`field-espresso`,
@@ -490,11 +496,9 @@ https://dapperav.com, same description/tagline.
 
 > Keep this list honest and ordered. When Mark asks "what needs to be done next?", read from here.
 
-0. **Site upgrade:** brand system, the calm card layout and the glass pass are live on every page, and the
-   footer is rebuilt (2026-11-21). Nextdoor hours still say M–F 8–6: change to 9–5 at business.nextdoor.com
-   (Mark's login; Claude can drive the browser once he's signed in). Next: Mark's real install photos to replace the stock pictures in the industry cards, and a real
-   before/after of ONE job to replace the two found photos in CableSlider (then it may say before/after), and a
-   photo of his own rack for ClosetHotspots (move the dots onto it).
+0. **Real install photos (Mark):** the biggest upgrade left. Replace the stock photos on the six business
+   cards and the industry heroes with real jobs (TV walls, racks, cameras), and add them to `gallery.ts`.
+   Nextdoor hours still say M–F 8–6: change to 9–5 at business.nextdoor.com (Mark's login).
 1. **Insurance (Mark):** general liability first. GCs and property managers need a certificate of
    insurance before they can hire; it's the biggest blocker for commercial work. Then add "Insured,
    COI on request" to /business.
@@ -516,6 +520,6 @@ https://dapperav.com, same description/tagline.
    NAP identical.
 10. **Care-plan specifics:** when Mark settles what each plan includes (backups, MFA, camera retention
     days), add them; never publish prices.
-11. **design-system/DESIGN.md** predates the taste pass (mentions the vinyl accent); refresh it the
-    next time the design changes.
+11. **Design guide:** impeccable offered to write PRODUCT.md + DESIGN.md for this site; Mark said yes, then
+    asked for the overhaul. Write them for the clean-and-light system now that it's settled.
 12. **First care-plan client** — the MSP engine needs a lighthouse customer.

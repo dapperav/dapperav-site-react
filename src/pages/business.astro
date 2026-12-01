@@ -1,66 +1,64 @@
 ---
-/** Business hub in the calm, one-column card layout (2026-11-20): who we work with, care plans, how a job goes, documentation, proof. */
+/** For business (overhaul, 2026-12-01): what we install, care plans as three plain tiles, how support works, steps, reviews. */
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import IndustryCards from '../components/IndustryCards.astro';
 import JobSteps from '../components/JobSteps.astro';
-import DocMap from '../components/DocMap.astro';
 import ProofRow from '../components/ProofRow.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { support } from '../data/site';
+import { carePlans, support } from '../data/site';
 import rack from '../assets/found/rear-of-rack-at-nersc-data-center.jpg';
-import '../styles/home.css';
 
 const managedSurvey = `/quote/?service=${encodeURIComponent('Managed IT / Networking (Business)')}`;
-import CareTabs from '../components/CareTabs.astro';
-import TidyRack from '../components/TidyRack.astro';
 ---
 
 <Layout
   title="Managed IT, Networks & Commercial AV | Dapper AV"
   description="An IT department for Fort Bend County businesses: UniFi networks and cameras, cabling, Microsoft 365 and commercial AV. Installed, then managed."
 >
-  <div class="home-page">
-    <Hero
-      lead="Managed IT, networks and commercial AV"
-      main="Your IT department."
-      lede="Wi-Fi, cameras, cabling, Microsoft 365 and AV for Fort Bend County restaurants, offices and shops. Installed around your hours, supported when something breaks."
-      actions={[{ href: managedSurvey, label: 'Book a free site survey' }]}
-      photo={{ src: rack, alt: 'The back of a server rack, cables dressed in bundles', pos: '50% 30%', caption: 'Found photo (CC0), not a Dapper AV job' }}
-    >
-      <p class="hero-aside">Care plans are month to month. <a class="text-link" href="#care-plans">See care plans</a>.</p>
-    </Hero>
+  <Hero
+    main="Your IT department."
+    lede="Wi-Fi, cameras, cabling, Microsoft 365 and AV for Fort Bend County restaurants, offices and shops. Installed around your hours, supported when something breaks."
+    actions={[
+      { href: managedSurvey, label: 'Book a free site survey' },
+      { href: '#care-plans', label: 'See care plans' },
+    ]}
+    photo={{ src: rack, alt: 'The back of a server rack, cables dressed in bundles', pos: '50% 30%', caption: 'Found photo (CC0), not a Dapper AV job' }}
+  />
 
-    <IndustryCards lede="Six kinds of business, each with its own page: what we install there, what moves the price and what owners ask first." />
+  <IndustryCards heading="Who we work with" />
 
-    <section class="section" id="care-plans" aria-labelledby="plans-title">
-      <div class="container">
-        <div class="home-head">
-          <h2 class="h2" id="plans-title">A care plan built around your site</h2>
-          <p class="lede">After the free survey we put together what your building needs from these three areas, priced in writing, month to month.</p>
-        </div>
-        <CareTabs />
-        <div class="home-support">
-          <h3>How support works</h3>
-          <p><strong>{support.channels}</strong></p>
-          <p>Support hours: {support.hours}.</p>
-          <p>{support.emergency}</p>
-        </div>
-        <div class="home-cta-row">
-          <p class="lede">Month to month. No long contract.</p>
-          <a class="btn btn--primary btn--lg" href={managedSurvey}>Book a free site survey</a>
-        </div>
+  <section class="sec" id="care-plans" aria-labelledby="plans-title">
+    <div class="head">
+      <h2 id="plans-title">A care plan built around your site</h2>
+      <p>After the free survey we put together what your building needs from these three areas, priced in writing, month to month.</p>
+    </div>
+    <div class="tiles">
+      {
+        carePlans.map((p) => (
+          <div class="tile">
+            <h3>{p.name}</h3>
+            <ul class="checks">{p.features.map((f) => <li>{f}</li>)}</ul>
+          </div>
+        ))
+      }
+    </div>
+    <div class="note-box">
+      <div>
+        <h3>How support works</h3>
+        <p>Month to month. No long contract.</p>
       </div>
-    </section>
+      <ul class="checks">
+        <li>{support.channels}</li>
+        <li>Support hours: {support.hours}.</li>
+        <li>{support.emergency}</li>
+      </ul>
+    </div>
+  </section>
 
-    <JobSteps href={managedSurvey} heading="How a business job goes" alt={true} />
+  <JobSteps heading="How a business job goes" href={managedSurvey} />
 
-    <DocMap />
+  <ProofRow />
 
-    <TidyRack />
-
-    <ProofRow field="espresso" />
-
-    <CtaBand title="Let's look at your building" href={managedSurvey} />
-  </div>
+  <CtaBand href={managedSurvey} />
 </Layout>

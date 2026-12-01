@@ -1,13 +1,12 @@
 ---
-/** Homes in the calm, one-column card layout (2026-11-20): services with real starting prices, bundles, FAQs. */
+/** Homes (overhaul, 2026-12-01): services with real starting prices, bundles, questions. */
 import fireplace from '../assets/gallery/fireplace-mount.jpg';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import TvPlanner from '../components/TvPlanner.astro';
+import ProofRow from '../components/ProofRow.astro';
 import { services, faqs, homeServiceLabels } from '../data/site';
-import '../styles/home.css';
 
 const residential = services.filter((s) => s.category === 'residential');
 const homeQuote = (s: string) => `/quote/?service=${encodeURIComponent(s)}`;
@@ -37,102 +36,79 @@ const packages = [
   description="TV mounting from $150, home theaters, whole-home audio and smart home installs in Richmond, Katy, Sugar Land and Fort Bend County. Free consultations."
   extraSchema={[faqSchema]}
 >
-  <div class="home-page">
-    <Hero
-      lead="TV mounting, theaters and audio at home"
-      main="Your TV, mounted like it belongs."
-      lede="Level, centered and with every wire inside the wall. Honest starting prices, and an itemized quote before any work begins."
-      actions={[{ href: homeQuote('TV Mounting & Installation'), label: 'Get a free quote' }]}
-      goldLine="Starting prices up front, and an itemized quote before any work."
-      facts={['TV mounting from $150', 'Wires inside the wall', 'Itemized quote first']}
-      photo={{ src: fireplace, alt: 'A TV and soundbar Dapper AV mounted above a white mantel and tiled fireplace, no visible wires', pos: '50% 18%', caption: 'A Dapper AV install' }}
-    >
-      <p class="hero-aside">For most TV mounts, the TV size and the wall type are all we need to quote it.</p>
-    </Hero>
+  <Hero
+    main="Your TV, mounted like it belongs."
+    lede="Level, centered and with every wire inside the wall. Honest starting prices, and an itemized quote before any work begins."
+    actions={[
+      { href: homeQuote('TV Mounting & Installation'), label: 'Get a free quote' },
+      { href: '#home-services', label: 'See prices' },
+    ]}
+    photo={{ src: fireplace, alt: 'A TV and soundbar Dapper AV mounted above a white mantel and tiled fireplace, no visible wires', pos: '50% 18%', caption: 'A Dapper AV install' }}
+  />
 
-    <section class="section section--alt" id="home-services" aria-labelledby="svc-title">
-      <div class="container">
-        <div class="home-head">
-          <h2 class="h2" id="svc-title">What we do at home</h2>
-          <p class="lede">Starting prices are real starting prices. A few details on the form turn them into an exact, itemized number.</p>
-        </div>
-        <div class="home-svc">
-          {
-            residential.map((s) => (
-              <article class="home-svc-card" id={s.id}>
-                <div class="home-svc-head">
-                  <h3>{label[s.id] ?? s.title}</h3>
-                  <p class="home-svc-price">{s.price}</p>
-                </div>
-                <p>{s.blurb}</p>
-                <ul class="checklist checklist--light" aria-label={`${label[s.id] ?? s.title} includes`}>
-                  {s.features.map((f) => (
-                    <li>{f}</li>
-                  ))}
-                </ul>
-                <a class="text-link" href={homeQuote(quoteFor[s.id] ?? s.title)}>
-                  Get a free quote<span class="visually-hidden"> for {(label[s.id] ?? s.title).toLowerCase()}</span>
-                </a>
-              </article>
-            ))
-          }
-          <article class="home-svc-card home-svc-card--dark on-dark">
-            <h3>Not on the list?</h3>
-            <p>Outdoor TVs, projectors, moving a system to a new house: tell us what you have in mind on the form and we'll quote it.</p>
-            <a class="btn btn--ghost" href={homeQuote('TV Mounting & Installation')}>Get a free quote</a>
+  <section class="sec" id="home-services" aria-labelledby="svc-title">
+    <div class="head">
+      <h2 id="svc-title">What we do at home</h2>
+      <p>Starting prices are real starting prices. A few details on the form turn them into an exact, itemized number.</p>
+    </div>
+    <div class="tiles">
+      {
+        residential.map((s) => (
+          <article class="tile" id={s.id}>
+            <div class="tile-head">
+              <h3>{label[s.id] ?? s.title}</h3>
+              <span class="price">{s.price}</span>
+            </div>
+            <p>{s.blurb}</p>
+            <ul class="checks">{s.features.map((f) => <li>{f}</li>)}</ul>
+            <a class="link" href={homeQuote(quoteFor[s.id] ?? s.title)}>
+              Get a free quote<span class="visually-hidden"> for {(label[s.id] ?? s.title).toLowerCase()}</span>
+            </a>
           </article>
-        </div>
+        ))
+      }
+      <article class="tile tile--dark">
+        <h3>Not on the list?</h3>
+        <p>Outdoor TVs, projectors, moving a system to a new house: tell us what you have in mind on the form and we'll quote it.</p>
+        <a class="btn btn-gold" href={homeQuote('TV Mounting & Installation')}>Get a free quote</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" id="bundles" aria-labelledby="bundles-title">
+    <div class="sec">
+      <div class="head">
+        <h2 id="bundles-title">Straight bundles, straight prices</h2>
+        <p>Three common jobs, priced from the start. Brick, stone or tile walls and longer cable runs add to the price, and you'll see that before we start.</p>
       </div>
-    </section>
-
-    <TvPlanner />
-
-    <section class="section field-espresso" id="bundles" aria-labelledby="bundles-title">
-      <div class="container">
-        <div class="home-head">
-          <h2 class="h2" id="bundles-title">Straight bundles, straight prices</h2>
-          <p class="lede">Three common jobs, priced from the start. Brick, stone or tile walls and longer cable runs add to the price, and you'll see that before we start.</p>
-        </div>
-        <div class="home-plans">
-          {
-            packages.map((p) => (
-              <div class="home-plan home-plan--light">
+      <div class="tiles">
+        {
+          packages.map((p) => (
+            <div class="tile">
+              <div class="tile-head">
                 <h3>{p.name}</h3>
-                <p class="home-plan-price">{p.price}</p>
-                <ul class="checklist checklist--light">
-                  {p.features.map((f) => (
-                    <li>{f}</li>
-                  ))}
-                </ul>
-                <a class="btn btn--ghost" href={homeQuote(p.service ?? 'TV Mounting & Installation')}>
-                  Get a free quote<span class="visually-hidden">: {p.name}</span>
-                </a>
+                <span class="price">{p.price}</span>
               </div>
-            ))
-          }
-        </div>
+              <ul class="checks">{p.features.map((f) => <li>{f}</li>)}</ul>
+              <a class="btn btn-line" href={homeQuote(p.service ?? 'TV Mounting & Installation')}>
+                Get a free quote<span class="visually-hidden">: {p.name}</span>
+              </a>
+            </div>
+          ))
+        }
       </div>
-    </section>
+    </div>
+  </section>
 
-    <Faq items={faqs} heading="Homeowner questions" lede="Prices, wires, trip fees and where we go." alt />
+  <ProofRow />
 
-    <section class="section" aria-labelledby="biz-title">
-      <div class="container">
-        <div class="home-door home-door--biz home-door-solo on-dark">
-          <h2 class="home-door-title" id="biz-title">Running a business?</h2>
-          <p>Commercial AV, business Wi-Fi, cameras and managed IT are the main part of what we do.</p>
-          <div class="home-door-actions">
-            <a class="btn btn--ghost" href="/business/">See business services</a>
-          </div>
-        </div>
-      </div>
-    </section>
+  <Faq items={faqs} heading="Homeowner questions" lede="Prices, wires, trip fees and where we go." band={true} />
 
-    <CtaBand
-      title="Get a free quote"
-      lede="Tell us the TV size and the wall. For most mounts that is all we need, or book a free consultation and we'll come look."
-      href={homeQuote('TV Mounting & Installation')}
-      label="Get a free quote"
-    />
-  </div>
+  <CtaBand
+    title="Get a free quote"
+    lede="Tell us the TV size and the wall. For most mounts that is all we need, or book a free consultation and we'll come look."
+    href={homeQuote('TV Mounting & Installation')}
+    label="Get a free quote"
+    secondary={{ href: '/business/', label: 'Running a business?' }}
+  />
 </Layout>
