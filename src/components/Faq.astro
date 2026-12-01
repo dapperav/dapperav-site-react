@@ -1,19 +1,19 @@
 ---
-/** Questions as a short list; tap one to read the answer (keeps pages short). */
+/** Questions as a short list; tap one to read the answer. The default slot sits under the heading. */
 interface Props {
   items: { q: string; a: string }[];
   heading?: string;
   lede?: string;
-  alt?: boolean;
+  band?: boolean;
 }
-const { items, heading = 'Questions owners ask first', lede, alt = false } = Astro.props;
+const { items, heading = 'Questions owners ask first', lede, band = false } = Astro.props;
 ---
 
-<section class:list={['section', { 'section--alt': alt }]} aria-labelledby="faq-title">
-  <div class="container faq">
-    <div class="faq-head">
-      <h2 class="h2" id="faq-title">{heading}</h2>
-      {lede && <p class="lede">{lede}</p>}
+<section class:list={{ band }} aria-labelledby="faq-title">
+  <div class="sec faq">
+    <div class="head">
+      <h2 id="faq-title">{heading}</h2>
+      {lede && <p>{lede}</p>}
       <slot />
     </div>
     <div class="faq-list">

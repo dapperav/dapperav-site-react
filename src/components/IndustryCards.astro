@@ -1,81 +1,65 @@
 ---
-/**
- * The six kinds of business as cells, each with a small working screen of what we install there
- * (music zones, a meeting button, a camera grid, a menu board, VLANs, labeled ports), staggered like a
- * checkerboard. With `exclude`, the freed cell links to every business service instead.
- */
-import { industryLines as lines } from '../data/industryLines';
+/** The six kinds of business as photo cards, each linking to its page. Photos are stock and say so. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { industries } from '../data/industries';
+import { industryLines as lines } from '../data/industryLines';
+import barTv from '../assets/stock/bar-tv-wall.jpg';
+import meeting from '../assets/stock/meeting-room.jpg';
+import poleCams from '../assets/stock/pole-cameras.jpg';
+import sportsBar from '../assets/stock/sports-bar.jpg';
+import ports from '../assets/stock/switch-ports.jpg';
+import cableRuns from '../assets/stock/cable-runs.jpg';
 
 interface Props {
   heading?: string;
   lede?: string;
   exclude?: string;
-  id?: string;
-  /** the colour field the section sits on */
-  field?: 'espresso' | 'paper';
+  band?: boolean;
+  /** show the one line about homes under the cards */
+  homes?: boolean;
 }
-const { heading = 'Who we wire', lede, exclude, id = 'industries', field = 'espresso' } = Astro.props;
-const ui: Record<string, string> = {
-  'restaurants-bars': 'zones',
-  'offices-conference-rooms': 'meet',
-  'retail-showrooms': 'cams',
-  'digital-signage': 'menu',
-  'networks-wifi': 'vlan',
-  'structured-cabling': 'ports',
+const {
+  heading = 'What we install for businesses',
+  lede = 'Six kinds of space, each with its own page: what goes in, what moves the price and what owners ask first.',
+  exclude,
+  band = true,
+  homes = false,
+} = Astro.props;
+const photo: Record<string, { src: ImageMetadata; pos: string }> = {
+  'restaurants-bars': { src: barTv, pos: '50% 0%' },
+  'offices-conference-rooms': { src: meeting, pos: '50% 50%' },
+  'retail-showrooms': { src: poleCams, pos: '50% 40%' },
+  'digital-signage': { src: sportsBar, pos: '50% 20%' },
+  'networks-wifi': { src: ports, pos: '50% 50%' },
+  'structured-cabling': { src: cableRuns, pos: '50% 50%' },
 };
 const shown = industries.filter((i) => i.slug !== exclude);
 ---
 
-<section class={`band field-${field}`} id={id} aria-labelledby={`${id}-title`}>
-<div class="sec">
-  <div class="sec-head">
-    <h2 class="h rise" id={`${id}-title`}>{heading}</h2>
-    {lede && <p class="sub rise">{lede}</p>}
+<section class:list={{ band }} id="industries" aria-labelledby="industries-title">
+  <div class="sec">
+    <div class="head">
+      <h2 id="industries-title">{heading}</h2>
+      {lede && <p>{lede}</p>}
+    </div>
+    <div class="cards">
+      {
+        shown.map((s) => (
+          <a class="card" href={`/business/${s.slug}/`}>
+            <span class="card-img">
+              <Image src={photo[s.slug].src} alt="" widths={[500, 900]} sizes="(min-width: 960px) 30vw, 100vw" style={`object-position:${photo[s.slug].pos}`} />
+            </span>
+            <span class="card-body">
+              <strong>{s.name.replace(/Wi-Fi/g, 'Wi‑Fi')}</strong>
+              <span>{lines[s.slug] ?? s.installs[0]}</span>
+              <span class="card-go">See what we install</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+    {homes && <p class="after">At home too: TV mounting from $150, home theater and whole-home audio. <a class="link" href="/services/">See home services</a></p>}
+    <p class:list={['fine', { after: !homes }]}>Photos on these cards are stock, not Dapper AV jobs.</p>
   </div>
-  <div class="cells">
-    {
-      shown.map((c, i) => (
-        <a class:list={['cell rise', { 'cell--flip': i % 2 === 1 }]} href={`/business/${c.slug}/`}>
-          <span class="cell-text">
-            <strong>{c.name.replace(/Wi-Fi/g, 'Wi‑Fi')}</strong>
-            <span>{lines[c.slug] ?? c.installs[0]}</span>
-          </span>
-          <span class="frag" data-ui aria-hidden="true">
-            {ui[c.slug] === 'zones' && (
-              <span class="f-zones">
-                {([['Bar', 8], ['Dining', 4], ['Patio', 6], ['Restrooms', 0]] as const).map(([n, v]) => (
-                  <span class="f-zone"><b>{n}</b><i style={`--v:${v}`} /><em>{v ? 'On' : 'Off'}</em></span>
-                ))}
-              </span>
-            )}
-            {ui[c.slug] === 'meet' && (
-              <span class="f-meet"><span class="f-meet-btn">Start meeting</span><span class="f-ok">Screen, camera and mics ready</span></span>
-            )}
-            {ui[c.slug] === 'cams' && <span class="f-cams">{['Front door', 'Register', 'Aisles', 'Back door'].map((n) => <span><i />{n}</span>)}</span>}
-            {ui[c.slug] === 'menu' && (
-              <span class="f-menu"><b>Lunch</b><span>Brisket sandwich<em>$12</em></span><span>Chopped salad<em>$10</em></span><span>Iced tea<em>$2.50</em></span></span>
-            )}
-            {ui[c.slug] === 'vlan' && (
-              <span class="f-vlan">{[['POS', '10'], ['Cameras', '20'], ['Staff', '30'], ['Guests', '40']].map(([n, v]) => <span><b>{n}</b><em>VLAN {v}</em></span>)}</span>
-            )}
-            {ui[c.slug] === 'ports' && <span class="f-ports">{['POS', 'Office', 'AP-1', 'AP-2', 'Cam-1', 'TV-1'].map((n) => <span><i />{n}</span>)}</span>}
-          </span>
-        </a>
-      ))
-    }
-    {
-      exclude && (
-        <a class="cell cell--all rise" href="/business/">
-          <span class="cell-text">
-            <strong>Every business service</strong>
-            <span>Care plans, how a job goes and how the handover is documented.</span>
-          </span>
-          <span class="cell-go">See business services</span>
-        </a>
-      )
-    }
-  </div>
-  <slot />
-</div>
 </section>

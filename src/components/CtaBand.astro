@@ -1,9 +1,5 @@
 ---
-/** The close at the end of every page: one gold action tile in a row cropped from a longer one (a meeting-room photo, stock, on the left). */
-import { Image } from 'astro:assets';
-import meeting from '../assets/stock/meeting-room.jpg';
-import { site } from '../data/site';
-
+/** The close at the end of every page: one espresso panel pointing at the request form. */
 interface Props {
   title?: string;
   lede?: string;
@@ -13,22 +9,20 @@ interface Props {
 }
 const {
   title = "Let's look at your building",
-  lede = `A free 30–45 minute survey on site, then an itemized proposal in writing. Or call or text ${site.phone}.`,
+  lede = 'A free 30–45 minute survey on site, then an itemized proposal in writing. We reply within one business day.',
   href = `/quote/?service=${encodeURIComponent('Commercial AV')}`,
   label = 'Book a free site survey',
   secondary,
 } = Astro.props;
 ---
 
-<section class="close" aria-labelledby="close-title">
-  <figure class="tile c-l"><Image src={meeting} alt="" widths={[500, 800]} sizes="20vw" /></figure>
-  <div class="tile c-mid">
-    <h2 class="h" id="close-title">{title}</h2>
+<section class="sec" aria-labelledby="close-title">
+  <div class="close">
+    <h2 id="close-title">{title}</h2>
     <p>{lede}</p>
-    <div class="c-actions">
-      <a class="b-btn" href={href}>{label}</a>
-      {secondary && <a class="c-link" href={secondary.href}>{secondary.label}</a>}
+    <div class="hero-cta">
+      <a class="btn btn-gold" href={href}>{label}</a>
+      {secondary && <a class="btn btn-ghost" href={secondary.href}>{secondary.label}</a>}
     </div>
   </div>
-  <a class="tile c-r" href={site.phoneHref}><span>Rather talk? Call or text</span><strong>{site.phone}</strong></a>
 </section>

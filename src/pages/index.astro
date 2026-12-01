@@ -1,21 +1,18 @@
 ---
 /**
- * Homepage, tech-forward "well-kept board" (Mark picked it 2026-11-30 over owner-forward).
- * Idea: the labeled patch panel of a tidy closet becomes a board of tiles; every tile is one labeled thing.
- * Live thing: one control panel that runs a sample bar's screens, music, cameras and Wi-Fi.
- * Styles: src/styles/home-board.css (homepage parts) and board.css (shared tiles).
- * Stock photos are Unsplash and are never captioned as Dapper AV jobs; reviews are the real Google reviews.
+ * Homepage (overhaul, 2026-12-01): clean and light, no interactive toys. One rounded dark hero, one company
+ * for the whole room (Mark), what we install, real reviews and real work, how a job goes, the close.
+ * Every call to action points at the request form (Mark would rather be emailed than called).
  */
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
 import IndustryCards from '../components/IndustryCards.astro';
 import ProofRow from '../components/ProofRow.astro';
+import JobSteps from '../components/JobSteps.astro';
 import CtaBand from '../components/CtaBand.astro';
-import mark from '../assets/mark-portrait.jpg';
-import barWall from '../assets/stock/sports-bar.jpg';
 import patch from '../assets/stock/patch-panel.jpg';
-import { site } from '../data/site';
-import '../styles/home-board.css';
+import mark from '../assets/mark-portrait.jpg';
 
 const survey = `/quote/?service=${encodeURIComponent('Commercial AV')}`;
 ---
@@ -24,160 +21,45 @@ const survey = `/quote/?service=${encodeURIComponent('Commercial AV')}`;
   title="Commercial AV & Managed IT, Richmond TX | Dapper AV"
   description="Commercial AV, business Wi-Fi, cameras and managed IT for Fort Bend County businesses, plus TV mounting and home theater. Free site surveys."
 >
-  <div class="board">
-    <p class="tile t-name" aria-hidden="true">Dapper AV</p>
-    <figure class="tile t-photo t-photo--wall shutter">
-      <Image src={barWall} alt="A sports bar with TVs along every wall (stock photo, not a Dapper AV job)" widths={[800, 1400]} sizes="(min-width: 900px) 50vw, 100vw" loading="eager" fetchpriority="high" />
-    </figure>
-    <figure class="tile t-photo t-photo--mark">
-      <Image src={mark} alt="Mark Immler, owner of Dapper AV, in a blue blazer" widths={[600, 1000]} sizes="(min-width: 900px) 34vw, 100vw" loading="eager" />
-      <figcaption>Mark Immler surveys, installs and answers the phone.</figcaption>
-    </figure>
-    <div class="tile t-say">
-      <h1>Dapper AV: TV walls, Wi-Fi, cameras, cabling and managed IT for Fort Bend County businesses.</h1>
-      <ul class="phero-facts">
-        <li>Free 30–45 min site survey</li>
-        <li>Itemized price in writing</li>
-        <li>Month-to-month care plans</li>
-      </ul>
-      <div>
-        <a class="t-say-call" href={site.phoneHref}>Call or text {site.phone}</a>
-        <p class="t-say-homes">Homeowner? <a href="/services/">See home services</a></p>
-      </div>
-    </div>
-    <a class="tile t-gold" href={survey}><span>Free site survey, then an itemized price in writing.</span><span class="t-gold-go">Book a free site survey</span></a>
-  </div>
+  <Hero
+    page={false}
+    main="Everything with a cable."
+    accent="Installed right."
+    lede="TV walls, Wi-Fi, cameras, cabling and managed IT for Fort Bend County businesses. One local company from the survey to the support."
+    actions={[
+      { href: survey, label: 'Book a free site survey' },
+      { href: '#industries', label: 'See what we install' },
+    ]}
+    bg={patch}
+  >
+    <p class="hero-trust"><strong>18 years</strong> installing · <strong>5.0</strong> on Google · Reply within <strong>one business day</strong></p>
+    <ul class="hero-tags" aria-label="What we install">
+      {['TV walls', 'Business Wi-Fi', 'Cameras', 'Cabling', 'Menu boards', 'Meeting rooms', 'Managed IT'].map((t) => <li>{t}</li>)}
+    </ul>
+  </Hero>
 
-  <section class="band field-paper" aria-labelledby="demo-title">
-  <div class="sec">
-    <div class="sec-head">
-      <h2 class="h rise" id="demo-title">One app runs the room</h2>
-      <p class="sub rise">A sample sports bar. Flip the controls: the screens, music, cameras and Wi-Fi answer at once.</p>
+  <section class="sec two" id="about" aria-labelledby="one-title">
+    <div class="two-text">
+      <h2 id="one-title">One company for the whole room</h2>
+      <p>Most businesses juggle an AV company, a cabling sub and an IT person, then sit in the middle when something breaks. With Dapper AV it's one person: the survey, the install and the support all come from Mark Immler, never a subcontractor.</p>
+      <p>Installs happen before you open, after you close or on a weekend, and every cable is labeled and written down at handover.</p>
+      <ul class="facts">
+        <li><strong>18 years</strong><span>installing AV</span></li>
+        <li><strong>5 years</strong><span>running managed IT</span></li>
+        <li><strong>Richmond</strong><span>based in Fort Bend County</span></li>
+      </ul>
     </div>
-    <div class="demo rise" data-demo data-ui>
-      <div class="demo-room">
-        <div class="screens" aria-live="polite">
-          <div class="scr" data-scr="0"></div>
-          <div class="scr" data-scr="1"></div>
-          <div class="scr scr--menu" data-scr="menu"></div>
-          <div class="scr scr--cams" data-scr="cams"></div>
-        </div>
-        <ul class="demo-chips">
-          <li data-chip="music">Music: bar 4/10, patio on</li>
-          <li data-chip="wifi">Guest Wi-Fi on, kept apart from the POS</li>
-          <li data-chip="cams">4 cameras recording on site</li>
-        </ul>
-      </div>
-      <div class="demo-ctl">
-        <div class="row"><span>Game day</span><button class="sw" type="button" role="switch" aria-checked="false" data-k="game" aria-label="Game day scene"></button></div>
-        <div class="row"><span>TV wall</span><div class="seg" role="group" aria-label="TV wall source"><button type="button" data-src="game" aria-pressed="false">Game</button><button type="button" data-src="news" aria-pressed="true">News</button><button type="button" data-src="menu" aria-pressed="false">Menu</button></div></div>
-        <div class="row"><span>Bar music</span><input type="range" min="0" max="10" value="4" data-k="bar" aria-label="Bar music level" /></div>
-        <div class="row"><span>Patio music</span><button class="sw" type="button" role="switch" aria-checked="true" data-k="patio" aria-label="Patio music"></button></div>
-        <div class="row"><span>Menu board</span><div class="seg" role="group" aria-label="Menu board"><button type="button" data-part="Lunch" aria-pressed="true">Lunch</button><button type="button" data-part="Dinner" aria-pressed="false">Dinner</button></div></div>
-        <div class="row"><span>Cameras</span><button class="sw" type="button" role="switch" aria-checked="true" data-k="cams" aria-label="Cameras recording"></button></div>
-        <div class="row"><span>Guest Wi-Fi</span><button class="sw" type="button" role="switch" aria-checked="true" data-k="wifi" aria-label="Guest Wi-Fi"></button></div>
-        <a class="demo-link" href="/business/restaurants-bars/">What we install in a bar</a>
-      </div>
-    </div>
-    <p class="note">An illustration. Your app depends on the gear we pick together on the survey.</p>
-  </div>
+    <figure class="portrait">
+      <Image src={mark} alt="Mark Immler, owner of Dapper AV" widths={[600, 1000]} sizes="(min-width: 960px) 40vw, 100vw" />
+      <figcaption><strong>Mark Immler</strong><span>Surveys, installs and supports every job</span></figcaption>
+    </figure>
   </section>
 
-  <IndustryCards heading="Who we wire">
-    <p class="homes-line">At home too: TV mounting, home theater and whole-home audio. <a href="/services/">See home services</a></p>
-  </IndustryCards>
+  <IndustryCards homes={true} />
 
   <ProofRow />
 
-  <section class="sec" aria-labelledby="about-title">
-    <div class="sec-head">
-      <h2 class="h rise" id="about-title">One person, start to finish</h2>
-      <p class="lead rise">The survey, the install and the support all come from Mark, never a subcontractor. Installs happen before you open, after you close or on a weekend.</p>
-    </div>
-    <div class="about">
-      <figure class="tile t-photo a-photo rise">
-        <Image src={patch} alt="A tidy patch panel with labeled cables (stock photo)" widths={[900, 1400]} sizes="(min-width: 900px) 66vw, 100vw" />
-        <p class="a-over">18 years installing AV and five running managed IT. Every cable labeled, every port written down at handover.</p>
-      </figure>
-      <div class="a-side rise">
-        <div class="tile a-map">
-          <svg viewBox="0 0 200 130" role="img" aria-label="Fort Bend County with Richmond marked">
-            <path d="M30 40 L95 18 L150 30 L182 70 L160 112 L70 118 L22 88 Z" />
-            <circle cx="102" cy="72" r="6" />
-          </svg>
-          <span>Richmond, Fort Bend County</span>
-        </div>
-        <dl class="facts">
-          <div><dt>Installing</dt><dd>18 years</dd></div>
-          <div><dt>Managed IT</dt><dd>5 years</dd></div>
-          <div><dt>Site survey</dt><dd>30–45 min, free</dd></div>
-          <div><dt>Reply</dt><dd>1 business day</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
+  <JobSteps />
 
-  <CtaBand />
+  <CtaBand secondary={{ href: '/business/', label: 'See business services' }} />
 </Layout>
-
-<script>
-  const root = document.querySelector<HTMLElement>('[data-demo]');
-  if (root) {
-    const st = { game: false, src: 'news', bar: 4, patio: true, part: 'Lunch', cams: true, wifi: true };
-    const menu: Record<string, string[][]> = {
-      Lunch: [['Brisket sandwich', '$12'], ['Chopped salad', '$10'], ['Iced tea', '$2.50']],
-      Dinner: [['Fajita plate', '$18'], ['Chicken-fried steak', '$16'], ['Pecan pie', '$6']],
-    };
-    const menuHtml = () => `<span class="m"><b>${st.part}</b>${menu[st.part].map(([n, p]) => `<span>${n}<em>${p}</em></span>`).join('')}</span>`;
-    const tv = (src: string) =>
-      src === 'game'
-        ? '<span class="g"><b>HOME 21</b><b>AWAY 17</b><em>3rd quarter</em></span>'
-        : src === 'menu'
-          ? menuHtml()
-          : '<span class="n"><b>Local news</b><em>Weather at 6</em></span>';
-    function render() {
-      const src = st.game ? 'game' : st.src;
-      const bar = st.game ? Math.max(st.bar, 8) : st.bar;
-      root!.querySelectorAll<HTMLElement>('[data-scr="0"],[data-scr="1"]').forEach((s) => {
-        s.dataset.src = src;
-        s.innerHTML = tv(src);
-      });
-      root!.querySelector<HTMLElement>('[data-scr="menu"]')!.innerHTML = menuHtml();
-      const c = root!.querySelector<HTMLElement>('[data-scr="cams"]')!;
-      c.innerHTML = st.cams ? ['Register', 'Door', 'Bar', 'Patio'].map((n) => `<span><i></i>${n}</span>`).join('') : '<span class="off">Cameras paused</span>';
-      root!.querySelector('[data-chip="music"]')!.textContent = `Music: bar ${bar}/10, patio ${st.patio ? 'on' : 'off'}`;
-      root!.querySelector('[data-chip="wifi"]')!.textContent = st.wifi ? 'Guest Wi-Fi on, kept apart from the POS' : 'Guest Wi-Fi off';
-      root!.querySelector('[data-chip="cams"]')!.textContent = st.cams ? '4 cameras recording on site' : 'Recording paused';
-      root!.querySelectorAll<HTMLButtonElement>('.sw').forEach((b) => b.setAttribute('aria-checked', String(st[b.dataset.k as 'game'])));
-      root!.querySelectorAll<HTMLButtonElement>('[data-src]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.src === src)));
-      root!.querySelectorAll<HTMLButtonElement>('[data-part]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.part === st.part)));
-      root!.querySelector<HTMLInputElement>('[data-k="bar"]')!.value = String(bar);
-    }
-    root.querySelectorAll<HTMLButtonElement>('.sw').forEach((b) =>
-      b.addEventListener('click', () => {
-        const k = b.dataset.k as 'game' | 'patio' | 'cams' | 'wifi';
-        st[k] = !st[k];
-        render();
-      }),
-    );
-    root.querySelectorAll<HTMLButtonElement>('[data-src]').forEach((b) =>
-      b.addEventListener('click', () => {
-        st.game = false;
-        st.src = b.dataset.src!;
-        render();
-      }),
-    );
-    root.querySelectorAll<HTMLButtonElement>('[data-part]').forEach((b) =>
-      b.addEventListener('click', () => {
-        st.part = b.dataset.part!;
-        render();
-      }),
-    );
-    root.querySelector<HTMLInputElement>('[data-k="bar"]')!.addEventListener('input', (e) => {
-      st.bar = Number((e.target as HTMLInputElement).value);
-      if (st.game && st.bar < 8) st.game = false;
-      render();
-    });
-    render();
-  }
-</script>

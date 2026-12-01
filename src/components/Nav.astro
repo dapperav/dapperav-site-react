@@ -1,27 +1,27 @@
 ---
 /**
- * Board header (2026-12-01, the homepage look on every page): three tiles in a row, like the top of a
- * patch panel: the logo, the links, and the gold Book tile. Phones keep the logo, Business, Homes and Book;
- * every other link is in the footer. No glass, no hiding bar, no bottom dock.
+ * Header: a floating white bar with the logo, four links and one gold button. No phone number here:
+ * Mark wants visitors to fill out the request form rather than call (2026-12-01). Phones keep the logo
+ * and the button; every link is also in the footer.
  */
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
-import { site } from '../data/site';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string) => (path.startsWith(href.replace(/\/$/, '')) ? 'page' : undefined);
 const survey = `/quote/?service=${encodeURIComponent('Commercial AV')}`;
 ---
 
-<header class="bhead">
-  <a class="tile bhead-logo" href="/" aria-label="Dapper AV Solutions, home" aria-current={path === '/' ? 'page' : undefined}>
-    <Image src={logo} alt="" width={96} loading="eager" />
+<header class="nav">
+  <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}>
+    <Image src={logo} alt="" width={72} loading="eager" />
+    <span>Dapper AV</span>
   </a>
-  <nav class="tile bhead-nav" aria-label="Main">
+  <nav class="nav-links" aria-label="Main">
     <a href="/business/" aria-current={current('/business/')}>Business</a>
     <a href="/services/" aria-current={current('/services/')}>Homes</a>
-    <a href="/business/#care-plans">Care plans</a>
-    <a href={site.phoneHref}>{site.phone}</a>
+    <a href="/#how">How it works</a>
+    <a href="/#about">About</a>
   </nav>
-  <a class="tile bhead-act" href={survey}>Book a survey</a>
+  <a class="btn btn-gold btn-sm" href={survey}>Book a free survey</a>
 </header>

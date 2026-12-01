@@ -1,9 +1,7 @@
 ---
-/**
- * Board footer (2026-12-01): the name built from blocks, then every link (business pages, homes, cities,
- * socials), how to reach Mark with the office-hours light, and one legal line with the photo credits.
- * Five quick clicks on the blocks make them hop (a small thank-you for the curious).
- */
+/** Footer: who and how to reach, every page link, one legal line with the photo credits. */
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
 import { site } from '../data/site';
 import { areas } from '../data/areas';
 import { industries } from '../data/industries';
@@ -13,14 +11,17 @@ import OpenNow from './OpenNow.astro';
 type Credit = { title: string; creator?: string | null; license: string; licenseUrl?: string | null; page: string; via?: string | null };
 const pictures = found as Credit[];
 const year = new Date().getFullYear();
-const heights = [100, 78, 90, 70, 96, 84, 0, 88, 74];
 ---
 
 <footer class="foot">
-  <div class="blocks" role="img" aria-label="Dapper AV" data-egg>
-    {'DAPPER AV'.split('').map((ch, i) => (ch === ' ' ? <span class="gap" /> : <span class="blk" style={`--h:${heights[i]}%;--i:${i}`}>{ch}</span>))}
-  </div>
-  <div class="foot-cols">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/"><Image src={logo} alt="" width={72} /><span>Dapper AV Solutions</span></a>
+      <p>Commercial AV and managed IT for Fort Bend County. Homes too.</p>
+      <p><a class="link" href="/quote/">Request a free site survey</a></p>
+      <p><a href={site.phoneHref}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <OpenNow />
+    </div>
     <nav aria-labelledby="f-biz">
       <h2 id="f-biz">For business</h2>
       <ul>
@@ -32,26 +33,18 @@ const heights = [100, 78, 90, 70, 96, 84, 0, 88, 74];
       <h2 id="f-home">For homes</h2>
       <ul>
         <li><a href="/services/">Home services</a></li>
-        <li><a href={`/quote/?service=${encodeURIComponent('TV Mounting & Installation')}`}>Send a request</a></li>
+        <li><a href={`/quote/?service=${encodeURIComponent('TV Mounting & Installation')}`}>Get a free quote</a></li>
       </ul>
+      <h2 class="foot-gap">Follow</h2>
+      <ul>{site.socials.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul>
     </nav>
     <nav aria-labelledby="f-where">
       <h2 id="f-where">Where we work</h2>
       <ul>{areas.map((a) => <li><a href={`/areas/${a.slug}/`}>{a.city}</a></li>)}</ul>
     </nav>
-    <nav aria-labelledby="f-follow">
-      <h2 id="f-follow">Follow</h2>
-      <ul>{site.socials.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul>
-    </nav>
-    <div class="foot-reach">
-      <h2>Reach Mark</h2>
-      <p><a href={site.phoneHref}>{site.phone}</a>, call or text</p>
-      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-      <OpenNow />
-    </div>
   </div>
   <div class="foot-legal">
-    <p>© {year} {site.name}, Richmond, Texas. Photos of bars, rooms, cameras and racks are stock, not Dapper AV jobs.</p>
+    <p>© {year} {site.name}, Richmond, Texas.</p>
     <a href="/privacy/">Privacy</a>
     <details>
       <summary>Photo credits</summary>
@@ -67,22 +60,8 @@ const heights = [100, 78, 90, 70, 96, 84, 0, 88, 74];
             </>
           ))
         }
-        {' '}Stock photos are from Unsplash. Every install photo that says it is a Dapper AV job is one.
+        {' '}Photos of bars, rooms, cameras and racks marked "stock" are from Unsplash. Every photo marked as a Dapper AV install is one.
       </p>
     </details>
   </div>
 </footer>
-
-<script>
-  const blocks = document.querySelector<HTMLElement>('[data-egg]');
-  let hits: number[] = [];
-  blocks?.addEventListener('click', () => {
-    const now = Date.now();
-    hits = [...hits.filter((t) => now - t < 2000), now];
-    if (hits.length < 5) return;
-    hits = [];
-    blocks.classList.remove('hop');
-    void blocks.offsetWidth;
-    blocks.classList.add('hop');
-  });
-</script>
