@@ -94,6 +94,7 @@ Tool-productization ideas parked ~12 months. **Willing to spend on Google Local 
   person"): `src/styles/home-board.css`. Drawn toy scenes stay on light paper: add their stage selector to
   the `.paper` list at the end of board.css (it resets the semantic tokens to light), or their text goes
   cream on cream. Sections rise into place once (`.rise`, transform only, observer in Layout).
+  Colour fields (2026-12-01): sections alternate dark / cream / espresso field tiles; see the changelog.
 - **Taste gate:** `node ~/.claude/skills/design-taste-frontend/scripts/lint.mjs src` and
   `inspect.mjs <url>` against `npx astro preview`. Known, accepted flags: the cream palette (it's the
   logo's), the phone dock covering text while scrolling, and too few large photos (no real ones yet).
@@ -169,6 +170,14 @@ https://dapperav.com, same description/tagline.
 > Add a dated entry for EVERY meaningful change (site PR, social/profile edit, Google/citation
 > change, strategy decision). Newest first.
 
+- **2026-12-01** — Colour fields (Mark: "so much black", wanted a skills pass; impeccable colorize + polish).
+  The dark board now frames the page (header, page top, footer) and the sections between sit on big field tiles
+  from the brand: cream (`field-paper`, also every `.section--alt`) and espresso #531b0a (`field-espresso`,
+  also every toy `.section--split`), alternating with dark. A field re-points the board tokens, so tiles inside
+  follow it (on cream, tiles go paper-light and the contrast "paper" tile turns espresso); equipment (rack,
+  cells' small screens, the control panel, the tidy closet) stays dark inside cream fields. IndustryCards and
+  ProofRow take `field="paper|espresso"`; the section wrapper class is `band` (NOT `field`: the design system's
+  `.field` is the form-input style and drew a border).
 - **2026-12-01** — Blank-spot pass (Mark: "a lot of blank spots"), walked live in Chrome. Fixed: the homepage
   name tile had shrunk to 19px since PR 73 (`--step-name` was lost; now in board.css). Page tops now carry a
   picture (industry stock photos labeled "Stock photo, not a Dapper AV job"; the found rack photo on

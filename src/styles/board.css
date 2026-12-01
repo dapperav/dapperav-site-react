@@ -161,7 +161,7 @@ main { overflow-x: clip; }
 .cell--flip, .cell:nth-child(n + 4) { flex-direction: column-reverse; }
 .cell:nth-child(n + 4).cell--flip { flex-direction: column; }
 .cell--all, .cell--all:nth-child(n + 4) { flex-direction: column; background: var(--paper); color: var(--paper-ink); }
-.cell--all .cell-text span { color: #6b4a33; }
+.cell--all .cell-text span { color: color-mix(in srgb, var(--paper-ink) 72%, transparent); }
 .cell-go { align-self: flex-start; margin: 0 24px 24px; padding: 0.75rem 1.1rem; border-radius: var(--r); background: var(--paper-ink); color: var(--paper); font-size: var(--step-small); font-weight: 600; }
 .cell-text { display: grid; gap: 8px; padding: 24px; }
 .cell-text strong { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
@@ -201,7 +201,7 @@ main { overflow-x: clip; }
 .p-quote footer a { color: inherit; }
 .p-quote--big { grid-column: span 2; grid-row: span 2; background: var(--paper); color: var(--paper-ink); }
 .p-quote--big p { font-size: clamp(1.5rem, 2vw, 2.125rem); line-height: 1.2; }
-.p-quote--big footer { color: #6b4a33; }
+.p-quote--big footer { color: color-mix(in srgb, var(--paper-ink) 72%, transparent); }
 .p-photo { aspect-ratio: 3 / 2; margin: 0; background: var(--surface); }
 .p-head h2 { font-size: clamp(2rem, 3vw, 3rem); font-weight: 650; letter-spacing: -0.045em; line-height: 0.95; }
 .p-rating { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; font-size: var(--step-small); font-weight: 600; letter-spacing: 0; }
@@ -262,7 +262,7 @@ main { overflow-x: clip; }
 .home-door-title { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); font-weight: 650; letter-spacing: -0.045em; line-height: 1; }
 .home-door-list { display: grid; gap: 2px; }
 .home-door-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 12px 16px; border-radius: 6px; background: var(--surface-2); }
-.home-door-list li span { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.home-door-list li span { color: var(--color-accent-ink); font-weight: 600; white-space: nowrap; }
 .home-door .label { margin-top: 0.5rem; color: var(--muted); font-size: var(--step-small); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .home-door-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 0.5rem; }
@@ -314,6 +314,83 @@ main { overflow-x: clip; }
   .blk { font-size: 11vw; }
   .foot-cols { grid-template-columns: 1fr 1fr; }
   .foot-reach { grid-column: 1 / -1; }
+}
+
+/* ── colour fields (2026-12-01, Mark: "so much black"): the dark board frames the page (header, page top,
+      footer); the sections between sit on big field tiles from the brand, cream or espresso, alternating with
+      the dark ground. A field re-points the board tokens, so every tile inside follows it: on cream, tiles go
+      paper-light and the "paper" contrast tile turns espresso; on espresso, tiles are deep brown panels. ── */
+.band, .field-paper, .field-espresso, .section--alt, .section--split:not(.section--alt) {
+  color: var(--ink);
+}
+.field-paper, .field-espresso, .section--alt, .section--split:not(.section--alt) {
+  margin: var(--gap) var(--gap) 0;
+  padding-bottom: var(--section-y);
+  border-radius: var(--r);
+  background: var(--bg);
+}
+.band + .band, .band + .section--alt, .section--alt + .band { margin-top: var(--gap); }
+.field-paper, .section--alt {
+  --bg: #f2dfbb;
+  --surface: #faf5ea;
+  --surface-2: #fffaf3;
+  --surface-3: #ead1a4;
+  --ink: #2a0c03;
+  --muted: #6b4a33;
+  --paper: #531b0a;
+  --paper-ink: #faf5ea;
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--surface);
+  --color-bg-dark: #531b0a;
+  --color-ink: #2a0c03;
+  --color-ink-muted: #6b4a33;
+  --color-ink-inverse: #faf5ea;
+  --color-accent-ink: #7a5200;
+  --color-info: #276660;
+  --color-danger: #a8431f;
+  --color-border: color-mix(in srgb, #531b0a 18%, transparent);
+  --color-focus: #531b0a;
+  --pill-bg: #faf5ea;
+  --pill-bg-hover: #fffaf3;
+  --pill-fg: #2a0c03;
+  --field-bg: #faf5ea;
+}
+.field-espresso, .section--split:not(.section--alt) {
+  --bg: #531b0a;
+  --surface: #3d1306;
+  --surface-2: #2e0e04;
+  --surface-3: #6a2a14;
+  --ink: #faf5ea;
+  --muted: #ead3b6;
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--surface);
+  --color-bg-dark: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--muted);
+  --pill-bg: var(--surface);
+  --pill-bg-hover: var(--surface-3);
+}
+/* on cream, the dark rack, the tidy closet and the cells' small screens stay dark: they are equipment */
+:is(.field-paper, .section--alt) :is(.rack, .frag, .demo, .tidy-stage, .home-svc-card--dark, .home-checks) {
+  --ink: #f7f2ea;
+  --muted: #b9ada3;
+  --surface: #1a1513;
+  --surface-2: #241d1a;
+  --surface-3: #2e2622;
+  --paper: #faf5ea;
+  --paper-ink: #1a0702;
+  --color-ink: #f7f2ea;
+  --color-ink-muted: #b9ada3;
+  --color-ink-inverse: #f7f2ea;
+  --color-ink-inverse-muted: #b9ada3;
+  --color-accent-ink: #f1b71c;
+  --color-focus: #f1b71c;
+  color: var(--ink);
+}
+.field-paper .text-link, .section--alt .text-link { color: var(--ink); }
+.field-paper .h, .field-paper .h2, .section--alt .h2 { color: var(--ink); }
+@media (max-width: 899px) {
+  .field-paper, .field-espresso, .section--alt, .section--split:not(.section--alt) { margin: 6px 6px 0; }
 }
 
 /* ── paper: drawn scenes and light cards inside the toys keep their light ground and dark ink ── */
