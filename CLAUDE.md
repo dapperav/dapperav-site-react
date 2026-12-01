@@ -81,23 +81,19 @@ Tool-productization ideas parked ~12 months. **Willing to spend on Google Local 
   `/business/{slug}` commercial pages. (`/work` was removed 2026-11-19 and redirects to /business/.)
   `/review` redirects to the Google write-a-review form (use this URL in review asks).
   `/contact` `/portfolio` `/pricing` `/calculator` redirect from the old site.
-- **Homepage = tech-forward board (2026-11-30, Mark's pick over owner-forward):** near-black #0e0b0a + gold,
-  Inter only, a board of tiles with 8px gaps (logo / nav / Book tiles, the name, a sports-bar photo, Mark's
-  portrait, the h1 statement, a gold survey tile), then: one control panel for a sample bar (the live thing),
-  "Who we wire" (six cells, each with a small working screen), real reviews + gear names as tiles, "One person,
-  start to finish", the cropped action row, and a footer whose name is built from blocks (all the old footer's
-  links). `src/pages/index.astro` + `src/styles/home-board.css`; Layout `bare` + `bodyClass="t"` drops the
-  site Nav/Footer for this page only. Every other page still uses the design language below.
-- **Design language (2026-11-19, "taste" pass):** logo-verified tokens in `design-system/tokens.css`
-  (brown #531b0a, gold #f1b71c, cream #f2dfbb; buttons/pills/fields in `design-system/components.css`),
-  Fraunces + Inter. design-taste-frontend house rules apply: flat colour, no resting shadows, no
-  hairline dividers, no glass, no eyebrow labels. Desktop nav = cream pill with the roundel logo that
-  turns once with scroll; phones = slim glass top bar (logo, survey button after scrolling, Menu → bottom sheet) that hides on scroll down. NEVER bring back a bottom dock: it stacks on iOS Safari's bottom toolbar. Motion (timed with motionmaxxing's grammar: land
-  decelerates, leave accelerates, no springs): headline words rise behind masks, a gold cable draws
-  under "cable.", staggered section reveals, View Transitions that whip-pan between pages, and
-  `FilmScene` scenes (broken → the film's silhouette installer walks through → fixed → "by Dapper AV"
-  credit) on the business pages, /business and /services. `DocMap` on /business = a drawn SAMPLE
-  closeout network map. Everything respects `prefers-reduced-motion` and works without JS.
+- **Design language = the board (2026-12-01, every page; Mark picked tech-forward 2026-11-30):** near-black
+  #0e0b0a ground, cream #f7f2ea ink, gold #f1b71c only for booking and link lights, Inter only (Fraunces is
+  gone), tiles with 8px gaps and one 8px radius, no glass, no curves, no resting shadows. Shared pieces:
+  `Nav.astro` = header row of three tiles (logo / links / gold Book; phones keep Business, Homes, Book),
+  `Hero.astro` = page top as tiles (paper title tile with the h1, dark lede tile, gold action tile with
+  `goldLine`, optional `photo`), `IndustryCards` = six cells with small working screens (`exclude` frees a
+  cell for "Every business service"), `ProofRow` = review + gear tiles, `CtaBand` = the cropped gold action
+  row, `Footer.astro` = name built from blocks + every link + photo credits (five clicks make the blocks
+  hop). Tokens and all shared tile styles: `src/styles/board.css` (loaded last; it re-points the
+  design-system semantic tokens to dark). Homepage-only parts (first-screen board, control panel, "one
+  person"): `src/styles/home-board.css`. Drawn toy scenes stay on light paper: add their stage selector to
+  the `.paper` list at the end of board.css (it resets the semantic tokens to light), or their text goes
+  cream on cream. Sections rise into place once (`.rise`, transform only, observer in Layout).
 - **Taste gate:** `node ~/.claude/skills/design-taste-frontend/scripts/lint.mjs src` and
   `inspect.mjs <url>` against `npx astro preview`. Known, accepted flags: the cream palette (it's the
   logo's), the phone dock covering text while scrolling, and too few large photos (no real ones yet).
@@ -173,6 +169,12 @@ https://dapperav.com, same description/tagline.
 > Add a dated entry for EVERY meaningful change (site PR, social/profile edit, Google/citation
 > change, strategy decision). Newest first.
 
+- **2026-12-01** — The board on every page (Mark: "Yes, all pages"). New header, page tops, business
+  cells, review tiles, closing row and block-name footer are shared components, so /business, the six
+  /business/* pages, /services, /quote, the six city pages, /privacy and 404 all match the homepage.
+  Removed: the roundel nav, phone glass bar and menu sheet, curved section edges, the hero hem cable and page
+  label, the scroll cable down the left edge, the dark-glass close band and its cable video
+  (public/video/cables-loop.*), Fraunces. Inspector FAILs are at or below live on every page type.
 - **2026-11-30** — New homepage. Mark said the site "just ain't doing it for me" (doesn't look like
   AV/IT, too busy and long, no proof or personality, not exciting). Two real mockups were built
   (tech-forward and owner-forward, branch `mockup/homepage-v2`, not merged); Mark picked tech-forward. The
@@ -470,8 +472,6 @@ https://dapperav.com, same description/tagline.
 
 > Keep this list honest and ordered. When Mark asks "what needs to be done next?", read from here.
 
-0. **Carry the tech-forward look to the other pages (ask Mark):** the homepage is the new board; /business,
-   the six /business/* pages, /services, /quote and the city pages still use the cream/brown look.
 0. **Site upgrade:** brand system, the calm card layout and the glass pass are live on every page, and the
    footer is rebuilt (2026-11-21). Nextdoor hours still say M–F 8–6: change to 9–5 at business.nextdoor.com
    (Mark's login; Claude can drive the browser once he's signed in). Next: Mark's real install photos to replace the stock pictures in the industry cards, and a real
