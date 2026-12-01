@@ -11,12 +11,30 @@ const { heading = 'What customers say' } = Astro.props;
 const reviews = reviewsData.reviews as { author: string; rating: number; text: string }[];
 const micaela = reviews.find((r) => r.author.startsWith('Micaela'));
 const kenneth = reviews.find((r) => r.author.startsWith('Kenneth'));
-const brands = ['UniFi', 'Microsoft 365', 'Sonos', 'Samsung'];
+const brands = [
+  { name: 'UniFi', use: 'Wi-Fi, switches, firewalls and cameras' },
+  { name: 'Microsoft 365', use: 'Email, Teams and users, set up and looked after' },
+  { name: 'Sonos', use: 'Music by zone, run from a phone' },
+  { name: 'Samsung', use: 'Commercial displays and menu boards' },
+];
+// the live Google rating, written nightly by the review sync (src/data/reviews.json)
+const { rating, total } = reviewsData as { rating: number; total: number };
 ---
 
 <section class="sec" id="proof" aria-labelledby="proof-title">
   <div class="proof">
-    <h2 class="tile p-head rise" id="proof-title">{heading}</h2>
+    <div class="tile p-head rise">
+      <h2 id="proof-title">{heading}</h2>
+      {
+        total > 0 && (
+          <p class="p-rating">
+            <strong>{rating.toFixed(1)}</strong>
+            <span>on Google, from {total} {total === 1 ? 'review' : 'reviews'}</span>
+            <a href="/review/">Read them</a>
+          </p>
+        )
+      }
+    </div>
     {
       micaela && (
         <blockquote class="tile p-quote p-quote--big rise">
@@ -34,6 +52,6 @@ const brands = ['UniFi', 'Microsoft 365', 'Sonos', 'Samsung'];
       )
     }
     <figure class="tile p-photo rise"><Image src={poleCams} alt="Two dome cameras on a pole against the sky (stock photo)" widths={[600, 900]} sizes="(min-width: 900px) 25vw, 50vw" /></figure>
-    {brands.map((b) => <p class="tile p-brand rise">{b}</p>)}
+    {brands.map((b) => <p class="tile p-brand rise"><strong>{b.name}</strong><span>{b.use}</span></p>)}
   </div>
 </section>

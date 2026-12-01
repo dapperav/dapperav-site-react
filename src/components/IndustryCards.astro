@@ -26,8 +26,10 @@ const shown = industries.filter((i) => i.slug !== exclude);
 ---
 
 <section class="sec" id={id} aria-labelledby={`${id}-title`}>
-  <h2 class="h rise" id={`${id}-title`}>{heading}</h2>
-  {lede && <p class="sub rise">{lede}</p>}
+  <div class="sec-head">
+    <h2 class="h rise" id={`${id}-title`}>{heading}</h2>
+    {lede && <p class="sub rise">{lede}</p>}
+  </div>
   <div class="cells">
     {
       shown.map((c, i) => (

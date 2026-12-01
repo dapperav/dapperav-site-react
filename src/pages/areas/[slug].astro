@@ -55,6 +55,7 @@ const serviceSchema = {
       main={`${area.city}, Texas.`}
       lede={`TV walls, sound, Wi-Fi and cameras for ${area.city} businesses, installed and looked after by a local company.`}
       actions={[{ href: surveyHref, label: 'Book a free site survey' }]}
+      photo={picture ? { src: picture.image, alt: picture.alt, caption: `${picture.caption} Photo: ${picture.c.creator}, ${picture.c.license}. Not a Dapper AV job.` } : undefined}
     >
       <Crumbs slot="crumbs" items={[{ href: '/', label: 'Home' }, { label: `${area.city}, TX` }]} />
       <p class="hero-aside">Homes too. <a class="text-link" href="#homes">See home services</a>.</p>
@@ -74,17 +75,6 @@ const serviceSchema = {
             <div><dt>Reply</dt><dd>1 business day</dd></div>
           </dl>
         </div>
-        {
-          picture && (
-            <figure class="home-photo">
-              <Image src={picture.image} alt={picture.alt} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 52rem, 100vw" />
-              <figcaption class="home-photo-cap on-dark">
-                <strong>{picture.caption}</strong>{' '}
-                Not a Dapper AV job: <a class="text-link" href={picture.c.page}>{picture.c.creator}</a>, <a class="text-link" href={picture.c.licenseUrl}>{picture.c.license}</a>.
-              </figcaption>
-            </figure>
-          )
-        }
       </div>
     </section>
 

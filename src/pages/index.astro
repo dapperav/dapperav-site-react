@@ -35,6 +35,11 @@ const survey = `/quote/?service=${encodeURIComponent('Commercial AV')}`;
     </figure>
     <div class="tile t-say">
       <h1>Dapper AV: TV walls, Wi-Fi, cameras, cabling and managed IT for Fort Bend County businesses.</h1>
+      <ul class="phero-facts">
+        <li>Free 30–45 min site survey</li>
+        <li>Itemized price in writing</li>
+        <li>Month-to-month care plans</li>
+      </ul>
       <div>
         <a class="t-say-call" href={site.phoneHref}>Call or text {site.phone}</a>
         <p class="t-say-homes">Homeowner? <a href="/services/">See home services</a></p>
@@ -44,8 +49,10 @@ const survey = `/quote/?service=${encodeURIComponent('Commercial AV')}`;
   </div>
 
   <section class="sec" aria-labelledby="demo-title">
-    <h2 class="h rise" id="demo-title">One app runs the room</h2>
-    <p class="sub rise">A sample sports bar. Flip the controls: the screens, music, cameras and Wi-Fi answer at once.</p>
+    <div class="sec-head">
+      <h2 class="h rise" id="demo-title">One app runs the room</h2>
+      <p class="sub rise">A sample sports bar. Flip the controls: the screens, music, cameras and Wi-Fi answer at once.</p>
+    </div>
     <div class="demo rise" data-demo data-ui>
       <div class="demo-room">
         <div class="screens" aria-live="polite">
@@ -81,8 +88,10 @@ const survey = `/quote/?service=${encodeURIComponent('Commercial AV')}`;
   <ProofRow />
 
   <section class="sec" aria-labelledby="about-title">
-    <h2 class="h rise" id="about-title">One person, start to finish</h2>
-    <p class="lead rise">The survey, the install and the support all come from Mark, never a subcontractor. Installs happen before you open, after you close or on a weekend.</p>
+    <div class="sec-head">
+      <h2 class="h rise" id="about-title">One person, start to finish</h2>
+      <p class="lead rise">The survey, the install and the support all come from Mark, never a subcontractor. Installs happen before you open, after you close or on a weekend.</p>
+    </div>
     <div class="about">
       <figure class="tile t-photo a-photo rise">
         <Image src={patch} alt="A tidy patch panel with labeled cables (stock photo)" widths={[900, 1400]} sizes="(min-width: 900px) 66vw, 100vw" />
