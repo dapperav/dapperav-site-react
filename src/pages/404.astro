@@ -9,15 +9,12 @@ import '../styles/home.css';
 <Layout title="Page not found | Dapper AV" description="That page doesn't exist. Head back to Dapper AV Solutions.">
   <div class="home-page">
     <Hero
-      tag="Unplugged · 404"
-      center
-      page={false}
       lead="Wrong cable."
       main="Page not found."
       lede="The page you wanted has moved or never existed. Head home, book a survey or pick your kind of business below."
       actions={[
         { href: `/quote/?service=${encodeURIComponent('Commercial AV')}`, label: 'Book a free site survey' },
-        { href: '/', label: 'Back to home', variant: 'ghost' },
+        { href: '/', label: 'Back to home' },
       ]}
     >
       <p class="hero-aside">At home? <a class="text-link" href="/services/">See home services</a>.</p>
@@ -25,6 +22,6 @@ import '../styles/home.css';
 
     <PatchPanel />
 
-    <IndustryCards heading="Popular pages" lede="Six kinds of business, each with what we install there and what moves the price." alt={false} />
+    <IndustryCards heading="Popular pages" lede="Six kinds of business, each with what we install there and what moves the price." />
   </div>
 </Layout>

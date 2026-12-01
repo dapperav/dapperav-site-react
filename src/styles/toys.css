@@ -641,8 +641,8 @@
 
 /* 5. After hours: when the office-hours light says closed, the link lights and the hero's gold piping glow
       a little brighter, like a closet at night. Nothing gets darker, so contrast never drops. */
-html[data-after-hours] .home-page > .hero.on-dark::after {
-  box-shadow: 0 10px 26px -6px rgb(241 183 28 / 0.6);
+html[data-after-hours] .bhead-act {
+  box-shadow: 0 0 18px rgb(241 183 28 / 0.45);
 }
 /* filter, not box-shadow: the rack LEDs' scroll animation owns their box-shadow */
 html[data-after-hours] .rack-led,

@@ -5,6 +5,7 @@
 @import './site.css';
 @import './pages.css';
 @import './toys.css';
+@import './board.css';
 
 /* Tailwind utilities read the same tokens (no raw hex here). */
 @theme inline {
@@ -24,15 +25,6 @@
    The old page leaves accelerating and a little up; the new one lands decelerating from 12px below. */
 @view-transition {
   navigation: auto;
-}
-.site-nav {
-  view-transition-name: site-nav;
-}
-.mbar {
-  view-transition-name: mbar;
-}
-.float-cta {
-  view-transition-name: float-cta;
 }
 main {
   view-transition-name: page;

@@ -1,9 +1,8 @@
 ---
-/**
- * The dark close at the end of every page: a dark glass panel over a muted loop of patch cables in a switch
- * (Pexels clip 7140937, free license, no credit required; background footage, not a Dapper AV job).
- * Reduced motion: the loop never plays and the poster frame shows instead.
- */
+/** The close at the end of every page: one gold action tile in a row cropped from a longer one (a meeting-room photo, stock, on the left). */
+import { Image } from 'astro:assets';
+import meeting from '../assets/stock/meeting-room.jpg';
+import { site } from '../data/site';
 
 interface Props {
   title?: string;
@@ -13,41 +12,23 @@ interface Props {
   secondary?: { href: string; label: string };
 }
 const {
-  title = 'Book a free site survey',
-  lede = '30–45 minutes on site, an itemized proposal after, and a reply within one business day.',
+  title = "Let's look at your building",
+  lede = `A free 30–45 minute survey on site, then an itemized proposal in writing. Or call or text ${site.phone}.`,
   href = `/quote/?service=${encodeURIComponent('Commercial AV')}`,
   label = 'Book a free site survey',
   secondary,
 } = Astro.props;
 ---
 
-<section class="cta on-dark" aria-labelledby="cta-title">
-  <video class="cta-video" muted loop playsinline preload="none" poster="/video/cables-loop.jpg" aria-hidden="true" tabindex="-1">
-    <source src="/video/cables-loop.webm" type="video/webm" />
-    <source src="/video/cables-loop.mp4" type="video/mp4" />
-  </video>
-  <div class="container cta-inner">
-    <div class="cta-panel">
-      <h2 class="h2 cta-title" id="cta-title">{title}</h2>
-      <p class="lede">{lede}</p>
-      <div class="cta-actions">
-        <a class="btn btn--primary btn--lg" href={href}>{label}</a>
-        {secondary && <a class="btn btn--ghost btn--lg" href={secondary.href}>{secondary.label}</a>}
-      </div>
+<section class="close" aria-labelledby="close-title">
+  <figure class="tile c-l"><Image src={meeting} alt="" widths={[500, 800]} sizes="20vw" /></figure>
+  <div class="tile c-mid">
+    <h2 class="h" id="close-title">{title}</h2>
+    <p>{lede}</p>
+    <div class="c-actions">
+      <a class="b-btn" href={href}>{label}</a>
+      {secondary && <a class="c-link" href={secondary.href}>{secondary.label}</a>}
     </div>
   </div>
+  <div class="tile c-r"></div>
 </section>
-
-<script>
-  // Play only while the band is on screen, and never when the visitor asked for less motion.
-  const video = document.querySelector<HTMLVideoElement>('.cta-video');
-  if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      },
-      { rootMargin: '200px' },
-    ).observe(video);
-  }
-</script>

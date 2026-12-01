@@ -49,77 +49,6 @@ html {
 .section-head .lede + .stack-actions {
   margin-top: var(--space-5);}
 
-/* ── Inner-page heroes ── */
-.hero--page {
-  min-height: auto;
-  padding-block: var(--space-7) var(--space-8);}
-@media (min-width: 768px) {
-  .hero--page {
-    padding-block: 10rem var(--space-8);}
-}
-@media (min-width: 1024px) {
-  .hero-grid--solo {
-    grid-template-columns: minmax(0, 1fr);}
-}
-.hero--light {
-  background-color: var(--color-bg);
-  color: var(--color-ink);}
-.hero--light.hero--alt {
-  background-color: var(--color-bg-alt);}
-.hero--light .hero-title,
-.hero--light .hero-title-main {
-  color: var(--color-ink);}
-.hero--light .hero-title-lead {
-  color: var(--color-accent-ink);}
-.hero--light .hero-lede,
-.hero--light .hero-aside {
-  color: var(--color-ink-muted);}
-.hero-title-main:first-child {
-  margin-top: 0;}
-.hero--center .hero-copy {
-  max-width: 54rem;
-  margin-inline: auto;
-  text-align: center;}
-.hero--center .hero-actions {
-  justify-content: center;}
-.hero--center .hero-title-main,
-.hero--center .hero-lede {
-  margin-inline: auto;}
-.crumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-bottom: var(--space-5);
-  font-size: var(--text-small);
-  color: var(--color-ink-muted);}
-.on-dark .crumbs {
-  color: var(--color-ink-inverse-muted);}
-.crumbs li + li::before {
-  content: '/';
-  margin-right: var(--space-2);
-  opacity: 0.6;}
-.crumbs a {
-  font-weight: var(--weight-semibold);
-  text-decoration: none;
-  color: inherit;}
-@media (hover: hover) and (pointer: fine) {
-  .crumbs a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;}
-}
-.crumbs [aria-current='page'] {
-  color: var(--color-ink);}
-.on-dark .crumbs [aria-current='page'] {
-  color: var(--color-ink-inverse);}
-
-/* hero side panels */
-.bezel--light .bezel-core {
-  background: var(--color-bg-alt);}
-
-.checklist--light li::before {
-  border-color: var(--color-accent-ink);
-  background: var(--color-accent-ink);}
-
 /* ── Photos: framed media with honest captions ── */
 .photo-frame {
   overflow: hidden;
@@ -357,11 +286,7 @@ html {
 
 /* ── Quote page ── */
 .quote-page {
-  padding-block: calc(5.5rem + env(safe-area-inset-top, 0px)) var(--section-y); /* clears the phone top bar */}
-@media (min-width: 768px) {
-  .quote-page {
-    padding-top: 10rem;}
-}
+  padding-block: clamp(32px, 5vw, 72px) var(--section-y);}
 .quote-grid {
   display: grid;
   gap: var(--space-8);}
@@ -406,7 +331,7 @@ html {
   margin-top: var(--space-5);
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-field);
-  background: var(--cream-200);
+  background: var(--surface-2);
   font-size: var(--text-small);
   line-height: 1.55;}
 .form-tip .icon {
@@ -503,107 +428,6 @@ html {
   color: var(--color-on-accent);
   font-size: 0.8125rem;
   font-weight: var(--weight-semibold);}
-
-/* ── Mobile: bottom sheet opened by the top bar's Menu button ── */
-.menu-sheet {
-  position: fixed;
-  inset: auto 0 0;
-  width: 100%;
-  max-width: none;
-  max-height: min(90dvh, 46rem);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-card) var(--radius-card) 0 0;
-  background: var(--cream-50);
-  color: var(--color-ink);
-  box-shadow: var(--shadow-2);
-  overflow: auto;
-  overscroll-behavior: contain;
-  transform: translateY(100%);
-  transition: transform 320ms var(--ease-drawer);}
-.menu-sheet.is-open {
-  transform: none;}
-.menu-sheet::backdrop {
-  background: transparent;
-  transition: background-color 320ms var(--ease-out);}
-.menu-sheet.is-open::backdrop {
-  background: color-mix(in srgb, var(--brown-950) 45%, transparent);}
-.menu-inner {
-  padding: var(--space-3) var(--page-gutter) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));}
-.menu-grabber {
-  width: 2.5rem;
-  height: 5px;
-  margin: 0 auto var(--space-3);
-  border-radius: var(--radius-control);
-  background: var(--cream-300);}
-.menu-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);}
-.menu-title {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  font-family: var(--font-display);
-  font-size: var(--type-h3);
-  font-weight: var(--weight-semibold);}
-.menu-title img {
-  width: 2.25rem;
-  height: auto;}
-.menu-close {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--cream-200);
-  color: var(--color-ink);
-  cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-out);}
-.menu-close:active {
-  transform: scale(0.94);}
-.menu-cta {
-  width: 100%;
-  margin-top: var(--space-5);}
-.menu-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2);
-  margin-top: var(--space-2);}
-.menu-links {
-  margin-top: var(--space-5);}
-.menu-links li {}
-.menu-links a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 52px;
-  font-family: var(--font-display);
-  font-size: var(--type-h3);
-  font-weight: var(--weight-semibold);
-  letter-spacing: -0.01em;
-  text-decoration: none;}
-.menu-links a[aria-current='page'] {
-  color: var(--color-accent-ink);}
-.menu-group {
-  margin-top: var(--space-5);}
-@media (prefers-reduced-motion: reduce) {
-  .menu-sheet {
-    transform: none;
-    opacity: 0;
-    transition: opacity 200ms ease;}
-  .menu-sheet.is-open {
-    opacity: 1;}
-}
-@media (min-width: 768px) {
-  .menu-sheet {
-    display: none;}
-}
-.nav-link--tel {
-  font-variant-numeric: tabular-nums;}
 
 /* ── Small layout helpers used across pages ── */
 
