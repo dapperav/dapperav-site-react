@@ -1,5 +1,6 @@
 ---
 /** Homes in the calm, one-column card layout (2026-11-20): services with real starting prices, bundles, FAQs. */
+import fireplace from '../assets/gallery/fireplace-mount.jpg';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import Faq from '../components/Faq.astro';
@@ -43,6 +44,8 @@ const packages = [
       lede="Level, centered and with every wire inside the wall. Honest starting prices, and an itemized quote before any work begins."
       actions={[{ href: homeQuote('TV Mounting & Installation'), label: 'Get a free quote' }]}
       goldLine="Starting prices up front, and an itemized quote before any work."
+      facts={['TV mounting from $150', 'Wires inside the wall', 'Itemized quote first']}
+      photo={{ src: fireplace, alt: 'A TV and soundbar Dapper AV mounted above a white mantel and tiled fireplace, no visible wires', pos: '50% 18%', caption: 'A Dapper AV install' }}
     >
       <p class="hero-aside">For most TV mounts, the TV size and the wall type are all we need to quote it.</p>
     </Hero>

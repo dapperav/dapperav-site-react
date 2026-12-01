@@ -169,6 +169,15 @@ https://dapperav.com, same description/tagline.
 > Add a dated entry for EVERY meaningful change (site PR, social/profile edit, Google/citation
 > change, strategy decision). Newest first.
 
+- **2026-12-01** — Blank-spot pass (Mark: "a lot of blank spots"), walked live in Chrome. Fixed: the homepage
+  name tile had shrunk to 19px since PR 73 (`--step-name` was lost; now in board.css). Page tops now carry a
+  picture (industry stock photos labeled "Stock photo, not a Dapper AV job"; the found rack photo on
+  /business; Mark's real fireplace install on /services; the courthouse and Brazos photos on Richmond and
+  Sugar Land) and lit fact tiles (`facts` prop on Hero; `facts={[]}` hides them). Section heads put the
+  heading left and its sentence right; toy and how-a-job-goes sections use `section--split` (heading column
+  + toy in the right two thirds). Smaller gaps between sections (`--section-y` 72–128px). Business cells:
+  the small screens fill the cell. Proof board: live Google rating on the gold tile, one line per gear brand.
+  Closing row: the right tile is the phone number.
 - **2026-12-01** — The board on every page (Mark: "Yes, all pages"). New header, page tops, business
   cells, review tiles, closing row and block-name footer are shared components, so /business, the six
   /business/* pages, /services, /quote, the six city pages, /privacy and 404 all match the homepage.

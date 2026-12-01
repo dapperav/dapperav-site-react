@@ -9,6 +9,20 @@
 .home-head .lede {
   margin-inline: 0;
 }
+/* wide screens: the heading on the left, its sentence on the right, so the row is used end to end */
+@media (min-width: 900px) {
+  .home-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-4) var(--space-8);
+    max-width: none;
+  }
+  .home-head > :not(:first-child) {
+    grid-column: 2;
+    margin-top: 0;
+  }
+}
 .home-cta-row {
   display: flex;
   flex-wrap: wrap;

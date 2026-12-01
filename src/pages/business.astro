@@ -8,6 +8,7 @@ import DocMap from '../components/DocMap.astro';
 import ProofRow from '../components/ProofRow.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { support } from '../data/site';
+import rack from '../assets/found/rear-of-rack-at-nersc-data-center.jpg';
 import '../styles/home.css';
 
 const managedSurvey = `/quote/?service=${encodeURIComponent('Managed IT / Networking (Business)')}`;
@@ -25,6 +26,7 @@ import TidyRack from '../components/TidyRack.astro';
       main="Your IT department."
       lede="Wi-Fi, cameras, cabling, Microsoft 365 and AV for Fort Bend County restaurants, offices and shops. Installed around your hours, supported when something breaks."
       actions={[{ href: managedSurvey, label: 'Book a free site survey' }]}
+      photo={{ src: rack, alt: 'The back of a server rack, cables dressed in bundles', pos: '50% 30%', caption: 'Found photo (CC0), not a Dapper AV job' }}
     >
       <p class="hero-aside">Care plans are month to month. <a class="text-link" href="#care-plans">See care plans</a>.</p>
     </Hero>
