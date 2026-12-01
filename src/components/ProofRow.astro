@@ -6,8 +6,10 @@ import reviewsData from '../data/reviews.json';
 
 interface Props {
   heading?: string;
+  /** the colour field the section sits on */
+  field?: 'espresso' | 'paper';
 }
-const { heading = 'What customers say' } = Astro.props;
+const { heading = 'What customers say', field = 'paper' } = Astro.props;
 const reviews = reviewsData.reviews as { author: string; rating: number; text: string }[];
 const micaela = reviews.find((r) => r.author.startsWith('Micaela'));
 const kenneth = reviews.find((r) => r.author.startsWith('Kenneth'));
@@ -21,7 +23,8 @@ const brands = [
 const { rating, total } = reviewsData as { rating: number; total: number };
 ---
 
-<section class="sec" id="proof" aria-labelledby="proof-title">
+<section class={`band field-${field}`} id="proof" aria-labelledby="proof-title">
+<div class="sec">
   <div class="proof">
     <div class="tile p-head rise">
       <h2 id="proof-title">{heading}</h2>
@@ -54,4 +57,5 @@ const { rating, total } = reviewsData as { rating: number; total: number };
     <figure class="tile p-photo rise"><Image src={poleCams} alt="Two dome cameras on a pole against the sky (stock photo)" widths={[600, 900]} sizes="(min-width: 900px) 25vw, 50vw" /></figure>
     {brands.map((b) => <p class="tile p-brand rise"><strong>{b.name}</strong><span>{b.use}</span></p>)}
   </div>
+</div>
 </section>

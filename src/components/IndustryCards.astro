@@ -12,8 +12,10 @@ interface Props {
   lede?: string;
   exclude?: string;
   id?: string;
+  /** the colour field the section sits on */
+  field?: 'espresso' | 'paper';
 }
-const { heading = 'Who we wire', lede, exclude, id = 'industries' } = Astro.props;
+const { heading = 'Who we wire', lede, exclude, id = 'industries', field = 'espresso' } = Astro.props;
 const ui: Record<string, string> = {
   'restaurants-bars': 'zones',
   'offices-conference-rooms': 'meet',
@@ -25,7 +27,8 @@ const ui: Record<string, string> = {
 const shown = industries.filter((i) => i.slug !== exclude);
 ---
 
-<section class="sec" id={id} aria-labelledby={`${id}-title`}>
+<section class={`band field-${field}`} id={id} aria-labelledby={`${id}-title`}>
+<div class="sec">
   <div class="sec-head">
     <h2 class="h rise" id={`${id}-title`}>{heading}</h2>
     {lede && <p class="sub rise">{lede}</p>}
@@ -74,4 +77,5 @@ const shown = industries.filter((i) => i.slug !== exclude);
     }
   </div>
   <slot />
+</div>
 </section>
