@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  Link preview image for dapperav.com/card (what a text message shows under the link).
+  Re-render after changing the headshot or any text (from the repo root, with Chrome installed):
+    "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless --disable-gpu --hide-scrollbars \
+      --force-device-scale-factor=2 --window-size=1200,630 --virtual-time-budget=3000 \
+      --screenshot="public/card-og.png" "brand-assets/card-og/card-og.html"
+  then downscale the 2400x1260 capture to 1200x630 with any image tool. Output: public/card-og.png.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Jakarta';
+        src: url('../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+        font-weight: 200 800;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; }
+      body { position: relative; overflow: hidden; display: grid; place-items: center; background: #f7f2ea; color: #2a0c03; font-family: 'Jakarta', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+      .cables { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .cables path { fill: none; stroke: #7a5200; stroke-width: 3; opacity: 0.13; }
+      /* the card itself, business-card proportions (3.5 x 2) */
+      .card { position: relative; display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 48px; width: 940px; height: 520px; padding: 0 64px; border-top: 10px solid #f1b71c; border-radius: 36px; background: #fff; box-shadow: 0 30px 60px -28px rgb(42 12 3 / 0.35), 0 4px 10px rgb(42 12 3 / 0.06); }
+      .photo { width: 220px; height: 220px; overflow: hidden; border-radius: 50%; box-shadow: 0 0 0 6px #fff, 0 0 0 10px #f1b71c; }
+      .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      h1 { font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+      .role { margin-top: 12px; color: #7a5200; font-size: 30px; font-weight: 650; }
+      .rule { width: 72px; height: 3px; margin: 30px 0; border-radius: 2px; background: #f1b71c; }
+      .tag { font-size: 30px; font-weight: 750; letter-spacing: -0.015em; line-height: 1.25; }
+      .tag span { display: block; color: #7a5200; }
+      .meta { margin-top: 26px; color: #5e4433; font-size: 24px; font-weight: 500; }
+      .logo { position: absolute; right: 52px; bottom: 44px; width: 120px; }
+    </style>
+  </head>
+  <body>
+    <svg class="cables" viewBox="0 0 1200 630" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-40 110 C 230 30, 440 220, 700 140 S 1080 50, 1240 120" />
+      <path d="M-40 330 C 210 260, 500 450, 780 350 S 1110 270, 1240 340" />
+      <path d="M-40 560 C 260 480, 520 660, 830 570 S 1120 500, 1240 560" />
+    </svg>
+    <div class="card">
+      <div class="photo"><img src="../../src/assets/mark-headshot.jpg" alt="" /></div>
+      <div>
+        <h1>Mark Immler</h1>
+        <p class="role">Owner &amp; Lead Integrator</p>
+        <div class="rule"></div>
+        <p class="tag">Everything with a cable.<span>Installed right.</span></p>
+        <p class="meta">Dapper AV Solutions · Richmond, TX</p>
+      </div>
+      <img class="logo" src="../../src/assets/logo.png" alt="" />
+    </div>
+  </body>
+</html>
