@@ -172,6 +172,7 @@ https://dapperav.com, same description/tagline.
 > Add a dated entry for EVERY meaningful change (site PR, social/profile edit, Google/citation
 > change, strategy decision). Newest first.
 
+- **2026-12-05** — /card has its own link preview (`public/card-og.png`: a business card with Mark's photo, name, title, tagline and logo) so a texted link looks like a business card, not the website. Source: `brand-assets/card-og/card-og.html` (render command inside). Other pages keep `og-image.png`. Phones cache previews: test with `dapperav.com/card/?v=2`.
 - **2026-12-05** — Homepage portrait swapped for the uncropped photo Mark sent (`src/assets/mark-portrait-full.jpg`, with room above the head); the old cropped `mark-portrait.jpg` is deleted.
 - **2026-12-05** — Digital business card at **dapperav.com/card/** (Mark texts it to clients after installs).
   Standalone page (`src/pages/card.astro`, no site header/footer), noindex and left out of the sitemap. Order:
