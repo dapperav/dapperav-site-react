@@ -39,7 +39,7 @@ One person does the whole job: Mark Immler surveys the space, installs everythin
 
 - Name: Dapper AV Solutions, "Dapper AV" in short. The roundel logo (espresso, gold and cream) stays as it is. Social account names stay as they are.
 - Voice: plain, direct and local. Short sentences, no jargon, no hype.
-- The owner's portrait (`src/assets/mark-portrait.jpg`) is a real asset and carries the "one person" promise.
+- The owner's portrait (`src/assets/mark-portrait-full.jpg`) is a real asset and carries the "one person" promise.
 - No phone number in the site header: visitors are pointed at the request form (owner's decision, 2026-12-01).
 - No interactive toys, planners, gadgets or games (owner's decision, 2026-12-01: "too busy, too many interactive things nobody cares about").
 

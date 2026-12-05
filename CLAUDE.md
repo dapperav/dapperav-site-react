@@ -131,7 +131,7 @@ Tool-productization ideas parked ~12 months. **Willing to spend on Google Local 
   Fave button over the bottom-left). Flat brand brown, name + "Commercial AV & managed IT" with the gold
   cable, services, "Fort Bend County, TX · dapperav.com" (no phone), the film's gold walking installer.
   Uploaded via the clipboard → injected textarea → DataTransfer method (see memory).
-- Owner photos: `src/assets/mark-portrait.jpg` / `mark-avatar.jpg`
+- Owner photos: `src/assets/mark-portrait-full.jpg` (homepage, and the source for the /card headshot) / `mark-avatar.jpg`
   (sources in `C:\Users\MarkImmler\Pictures\Headshots\Mark Immler\`).
 
 ## Social profiles (overhauled 2026-07-04)
@@ -172,6 +172,7 @@ https://dapperav.com, same description/tagline.
 > Add a dated entry for EVERY meaningful change (site PR, social/profile edit, Google/citation
 > change, strategy decision). Newest first.
 
+- **2026-12-05** — Homepage portrait swapped for the uncropped photo Mark sent (`src/assets/mark-portrait-full.jpg`, with room above the head); the old cropped `mark-portrait.jpg` is deleted.
 - **2026-12-05** — Digital business card at **dapperav.com/card/** (Mark texts it to clients after installs).
   Standalone page (`src/pages/card.astro`, no site header/footer), noindex and left out of the sitemap. Order:
   card with headshot, gold "Save contact" (downloads `/mark.vcf`), Google review ask, Text / Email / Website /
