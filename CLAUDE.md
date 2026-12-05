@@ -172,6 +172,14 @@ https://dapperav.com, same description/tagline.
 > Add a dated entry for EVERY meaningful change (site PR, social/profile edit, Google/citation
 > change, strategy decision). Newest first.
 
+- **2026-12-05** — Digital business card at **dapperav.com/card/** (Mark texts it to clients after installs).
+  Standalone page (`src/pages/card.astro`, no site header/footer), noindex and left out of the sitemap. Order:
+  card with headshot, gold "Save contact" (downloads `/mark.vcf`), Google review ask, Text / Email / Website /
+  Call, services, "Share Mark's card" (share sheet, copy-link fallback). Text opens with "Hi Mark! I have a
+  quick question about my setup: ". GA4 events: phone/text/email_click plus save_contact, review_click,
+  website_click, share_card (Mark: mark the new ones as key events in GA4 Admin). Email on the card is
+  mark@dapperav.com. `node scripts/build-vcf.mjs` rebuilds `src/assets/mark-headshot.jpg` and `public/mark.vcf`
+  from `src/assets/mark-portrait-full.jpg` (the uncropped portrait Mark sent, with headroom).
 - **2026-12-01** — Design guide written (Mark: "Yes, write it"): `PRODUCT.md` (who the site is for, what it must
   do, honesty rules, brand commitments including no phone in the header and no toys) and `DESIGN.md` (tokens,
   type, layout, components, do's and don'ts for the clean-and-light system) plus `.impeccable/design.json`.
