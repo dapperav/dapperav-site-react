@@ -1,8 +1,8 @@
 {
   "placeId": "ChIJu1Q7sb3Sk6gRbGDmkUJWSq4",
   "rating": 5,
-  "total": 2,
-  "updated": "2026-12-03T11:10:03.302Z",
+  "total": 3,
+  "updated": "2026-12-06T11:06:35.260Z",
   "reviews": [
     {
       "author": "Kenneth Durbin",
@@ -15,6 +15,12 @@
       "rating": 5,
       "text": "Super detailed and extremely knowledgeable! Mark is amazing. Did the install for my business speakers super quick and he is also super neat an clean! 10/10 would recommend!",
       "when": "5 months ago"
+    },
+    {
+      "author": "Dan Noeth",
+      "rating": 5,
+      "text": "Omg - Mark came in to see if we could use our old receiver and surround system. Incredible!! He took us down from four remotes to one removed a bunch of unneeded and out dated equipment, got all of our surround speakers working.  He was hear less than 90 minutes.  We are so pleased!!  Don’t even think of hiring someone else.",
+      "when": "in the last week"
     }
   ]
 }
