@@ -22,6 +22,7 @@ Please email us instead at
 Photos of Fort Bend County are other people's pictures, used under their licences:
  <a href="https://commons.wikimedia.org/w/index.php?curid=17460421">Rear of rack at NERSC data center - closeup</a>  by Derrick Coetzee from Berkeley, CA, USA, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>, via Wikimedia Commons; <a href="https://commons.wikimedia.org/w/index.php?curid=42481683">Fort Bend County Courthouse Richmond Texas DSC 6372 ad</a>  by Adavyd, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons; <a href="https://commons.wikimedia.org/w/index.php?curid=42481685">Old railway bridge over the Brazos River Richmond Texas DSC 6386 ad</a>  by Adavyd, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons; <a href="https://commons.wikimedia.org/w/index.php?curid=45413835">Brazos River South of Sugar Land, Texas (16074201380)</a>  by Ken Lund from Reno, Nevada, USA, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, via Wikimedia Commons; <a href="https://www.flickr.com/photos/48889110751@N01/8271860">Cable closet</a>  by sampsyo, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Flickr.  Photos of bars, rooms, cameras and racks marked "stock" are from Unsplash. Every photo marked as a Dapper AV install is one.
 </p> </details> </div> </footer> </body></html> <script>(function(){const accessKey = "0c3d3eeb-24db-4aca-9eb2-a24cd6a36dca";
+const leadsUrl = "https://leads.dapperav.com/";
 
   const form = document.getElementById('quote-form');
   const successBox = document.getElementById('qf-success');
@@ -56,6 +57,25 @@ Photos of Fort Bend County are other people's pictures, used under their licence
   setMode();
   form.elements.service.addEventListener('change', setMode);
 
+  // Each request also goes to our own job app, so it shows up there as a new lead. The email is the main copy;
+  // this one gets the request through if the email service is down. A resend keeps the same id and makes one lead.
+  const opened = Date.now();
+  const requestId = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
+  const sendToApp = async (data) => {
+    try {
+      const res = await fetch(leadsUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, id: requestId, took: Date.now() - opened }),
+        keepalive: true,
+        signal: AbortSignal.timeout?.(10000),
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  };
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     hint.classList.add('hidden');
@@ -89,19 +109,28 @@ Photos of Fort Bend County are other people's pictures, used under their licence
     submitBtn.textContent = 'Sending…';
 
     const data = Object.fromEntries(new FormData(form).entries());
+    const inApp = sendToApp(data);
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: `Quote request from ${data.name}${data.company ? ` (${data.company})` : ''} — ${data.service}`,
-          from_name: 'dapperav.com quote form',
-          ...data,
-        }),
-      });
-      const json = await res.json();
-      if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`);
+      const byEmail = async () => {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject: `Quote request from ${data.name}${data.company ? ` (${data.company})` : ''} — ${data.service}`,
+            from_name: 'dapperav.com quote form',
+            ...data,
+          }),
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`);
+      };
+      try {
+        await byEmail();
+      } catch (err) {
+        // A bot the email service turned away is not a request, so it still sees the error.
+        if (data.botcheck || !(await inApp)) throw err;
+      }
       form.classList.add('hidden');
       successBox.classList.remove('hidden');
       document.getElementById('qf-success-title').focus();
