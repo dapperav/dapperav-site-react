@@ -4,7 +4,7 @@
  * below are load-bearing (Web3Forms submit, ?service= pre-select, business mode, GA4 generate_lead).
  */
 import Layout from '../layouts/Layout.astro';
-import { site, serviceAreas, quoteFormOptions, WEB3FORMS_ACCESS_KEY } from '../data/site';
+import { site, serviceAreas, quoteFormOptions, WEB3FORMS_ACCESS_KEY, LEADS_URL } from '../data/site';
 import OpenNow from '../components/OpenNow.astro';
 ---
 
@@ -153,7 +153,7 @@ import OpenNow from '../components/OpenNow.astro';
   </section>
 </Layout>
 
-<script is:inline define:vars={{ accessKey: WEB3FORMS_ACCESS_KEY }}>
+<script is:inline define:vars={{ accessKey: WEB3FORMS_ACCESS_KEY, leadsUrl: LEADS_URL }}>
   const form = document.getElementById('quote-form');
   const successBox = document.getElementById('qf-success');
   const errorBox = document.getElementById('qf-error');
@@ -186,6 +186,25 @@ import OpenNow from '../components/OpenNow.astro';
   };
   setMode();
   form.elements.service.addEventListener('change', setMode);
+
+  // Each request also goes to our own job app, so it shows up there as a new lead. The email is the main copy;
+  // this one gets the request through if the email service is down. A resend keeps the same id and makes one lead.
+  const opened = Date.now();
+  const requestId = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
+  const sendToApp = async (data) => {
+    try {
+      const res = await fetch(leadsUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, id: requestId, took: Date.now() - opened }),
+        keepalive: true,
+        signal: AbortSignal.timeout?.(10000),
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -220,19 +239,28 @@ import OpenNow from '../components/OpenNow.astro';
     submitBtn.textContent = 'Sending…';
 
     const data = Object.fromEntries(new FormData(form).entries());
+    const inApp = sendToApp(data);
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: `Quote request from ${data.name}${data.company ? ` (${data.company})` : ''} — ${data.service}`,
-          from_name: 'dapperav.com quote form',
-          ...data,
-        }),
-      });
-      const json = await res.json();
-      if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`);
+      const byEmail = async () => {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject: `Quote request from ${data.name}${data.company ? ` (${data.company})` : ''} — ${data.service}`,
+            from_name: 'dapperav.com quote form',
+            ...data,
+          }),
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`);
+      };
+      try {
+        await byEmail();
+      } catch (err) {
+        // A bot the email service turned away is not a request, so it still sees the error.
+        if (data.botcheck || !(await inApp)) throw err;
+      }
       form.classList.add('hidden');
       successBox.classList.remove('hidden');
       document.getElementById('qf-success-title').focus();

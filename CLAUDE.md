@@ -114,7 +114,7 @@ Tool-productization ideas parked ~12 months. **Willing to spend on Google Local 
 
 | Thing | Detail |
 |---|---|
-| Quote form | Web3Forms → contact@dapperav.com. Honeypot + validation; falls back loudly to phone/email if unconfigured. Tested end-to-end. |
+| Quote form | Web3Forms → contact@dapperav.com. Honeypot + validation; falls back loudly to phone/email if unconfigured. Tested end-to-end. Also posts to `leads.dapperav.com` (Mark's job app, 2026-12-30). |
 | Google Business Profile | Mark's personal gmail (mgioftx@). Place ID `ChIJu1Q7sb3Sk6gRbGDmkUJWSq4`. Hours M–F 9–5 (changed 2026-11-19, matches the site), 10 service-area cities. Categories (2026-11-19): primary "Audio visual consultant"; additional "Computer networking service", "Computer support and services", "Home cinema installation". No camera/security/alarm categories (DPS licensing). |
 | Review auto-sync | `.github/workflows/sync-reviews.yml` nightly ~6am CT → `scripts/sync-reviews.mjs` → Places API (New) → `src/data/reviews.json` → commits + deploys itself. Home ReviewsSection renders only when written 4–5★ reviews exist. API key in repo secret `GOOGLE_PLACES_API_KEY` (GCP "My First Project", trial). Secret gotcha: PS pipe once added a BOM — set with `--body $var`, strip non-ASCII. |
 | GA4 | `G-JDBM052Y1B`, on every page. |
@@ -171,6 +171,11 @@ https://dapperav.com, same description/tagline.
 
 > Add a dated entry for EVERY meaningful change (site PR, social/profile edit, Google/citation
 > change, strategy decision). Newest first.
+
+- **2026-12-30** — The quote form also sends each request to Mark's job app (app.dapperav.com) as a new lead, with a
+  notification on Mark's devices. It posts to `LEADS_URL` in `site.ts` (`leads.dapperav.com`, a small Cloudflare Worker that
+  only accepts requests). Email by Web3Forms is unchanged and stays the main copy; if it fails but the app got the request,
+  the visitor still sees "Request received". Privacy page updated to match.
 
 - **2026-12-05** — /card has its own link preview (`public/card-og.png`: a business card with Mark's photo, name, title, tagline and logo) so a texted link looks like a business card, not the website. Source: `brand-assets/card-og/card-og.html` (render command inside). Other pages keep `og-image.png`. Phones cache previews: test with `dapperav.com/card/?v=2`.
 - **2026-12-05** — Homepage portrait swapped for the uncropped photo Mark sent (`src/assets/mark-portrait-full.jpg`, with room above the head); the old cropped `mark-portrait.jpg` is deleted.
