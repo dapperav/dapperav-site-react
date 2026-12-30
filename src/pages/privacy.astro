@@ -3,7 +3,7 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import { site } from '../data/site';
-const updated = 'November 19, 2026';
+const updated = 'December 30, 2026';
 ---
 
 <Layout
@@ -27,7 +27,7 @@ const updated = 'November 19, 2026';
         <p>
           When you use the request form we receive what you type into it: your name, a phone number or email, an optional
           business name, the service you picked, and any details you add. The form is delivered to our inbox by Web3Forms,
-          a form-delivery service. We use these details only to answer your request, schedule a site survey and send your
+          a form-delivery service, and saved in our private job-tracking app, which runs on Cloudflare. We use these details only to answer your request, schedule a site survey and send your
           quote.
         </p>
       </section>
@@ -49,7 +49,7 @@ const updated = 'November 19, 2026';
       <section>
         <h2>How long we keep it</h2>
         <p>
-          Requests stay in our email for as long as they're useful for the job, its warranty and its support. If you'd
+          Requests stay in our email and job-tracking app for as long as they're useful for the job, its warranty and its support. If you'd
           like yours deleted, email <a class="link" href={`mailto:${site.email}`}>{site.email}</a> and we will.
         </p>
       </section>

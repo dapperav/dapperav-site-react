@@ -29,6 +29,9 @@ export const site = {
  */
 export const WEB3FORMS_ACCESS_KEY = '0c3d3eeb-24db-4aca-9eb2-a24cd6a36dca';
 
+/** Where the quote form also sends each request, so it lands in Mark's job app. It only accepts requests and never returns data. */
+export const LEADS_URL = 'https://leads.dapperav.com/';
+
 /**
  * Analytics & search-engine verification — both optional and off until filled in.
  * GA4_MEASUREMENT_ID: from analytics.google.com → Admin → Data streams (looks like G-XXXXXXXXXX)
